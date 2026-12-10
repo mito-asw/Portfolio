@@ -1,1066 +1,1279 @@
 <!DOCTYPE html>
-<html lang="en">
 
-
+<!--[if IE 8]><html class="ie" xmlns="http://www.w3.org/1999/xhtml" xml:lang="en-US" lang="en-US"> <![endif]-->
+<!--[if (gte IE 9)|!(IE)]><!-->
+<html xmlns="http://www.w3.org/1999/xhtml" xml:lang="en-US" lang="en-US">
+<!--<![endif]-->
 
 <head>
-    <meta charset="UTF-8">
-    <meta http-equiv="X-UA-Compatible" content="IE=edge">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Adesh's Portfolio</title>
+    <meta charset="utf-8">
+    <title>Adesh Wadewale | Game &amp; VR Developer</title>
+    <meta name="author" content="Adesh Wadewale">
+    <meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1">
+    <meta name="description"
+        content="Adesh Wadewale, BCA graduate specialising in Game Development. Founder of Vagabond Studios with experience in VR development, IT support and graphic design.">
 
-    <link rel="icon" type="image/x-icon" href="assets/images/favicon.png">
+    <!-- font -->
+    <link rel="stylesheet" href="assets/fonts/fonts.css">
+    <link rel="stylesheet" href="assets/icon/icomoon/style.css">
+    <!-- css -->
+    <link rel="stylesheet" href="assets/css/bootstrap.min.css">
+    <link rel="stylesheet" href="assets/css/swiper-bundle.min.css">
+    <link rel="stylesheet" href="assets/css/animate.css">
+    <link rel="stylesheet" href="assets/css/odometer.min.css">
+    <link rel="stylesheet" href="assets/css/slick.css">
+    <link rel="stylesheet" href="assets/css/slick.theme.css">
+    <link rel="stylesheet" type="text/css" href="assets/css/styles.css">
+    <link rel="stylesheet" href="assets/css/work-videos.css">
 
+    <style>
+        /* Keep animation targets intact while removing service backdrop artwork. */
+        #serviceScroll .bg-image-list img { visibility: hidden; }
+    </style>
 
-
-    <!-- Font -->
-    <link rel="preconnect" href="https://fonts.googleapis.com">
-    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-    <link href="https://fonts.googleapis.com/css2?family=Press+Start+2P&display=swap" rel="stylesheet">
-    <!-- Stylesheet -->
-    <link rel="stylesheet"
-        href="maxst.icons8.com/vue-static/landings/line-awesome/line-awesome/1.3.0/css/line-awesome.min.css">
-    <link href="assets/css/bootstrap.min.css" rel="stylesheet">
-    <link rel="stylesheet" href="assets/css/owl.carousel.min.css">
-    <link rel="stylesheet" href="assets/css/owl.theme.default.min.css">
-    <link rel="stylesheet" href="assets/css/animate.min.css">
-    <link rel="stylesheet" href="assets/css/smooth-scrollbar.css">
-    <link rel="stylesheet" href="assets/css/lightbox.min.css">
-
-    <link rel="stylesheet" href="assets/css/style.css">
-    <link rel="stylesheet" href="assets/css/responsive.css">
-
+    <!-- Favicon and Touch Icons  -->
+    <link rel="shortcut icon" href="assets/images/logo/favicon.svg">
+    <link rel="icon" type="image/png" sizes="32x32" href="assets/images/logo/favicon-32.png">
+    <link rel="apple-touch-icon-precomposed" href="assets/images/logo/favicon-180.png">
+<style>
+        .section-brand .tool-brand { flex-direction: column; gap: 14px; }
+        .section-brand .tool-brand svg { width: 48px; height: 48px; flex-shrink: 0; }
+        .section-brand .tool-brand span { color: #fff; font-size: 14px; text-align: center; line-height: 1.35; }
+        .section-brand .tool-monochrome, .section-brand .tool-monochrome path { fill: #fff; }
+    </style>
+    <!-- Tool SVGs: Devicon (MIT) and Simple Icons (CC0); original marks belong to their owners. -->
 </head>
 
-<body>
+<body class="counter-scroll">
+    <canvas class="cursor-trail d-none d-xl-block" id="trail"></canvas>
 
-
-    <div class="page-loader">
-        <div class="bounceball"></div>
-    </div>
-
-    <span class="icon-menu">
-        <span class="bar"></span>
-        <span class="bar"></span>
-    </span>
-
-    <div class="global-color">
-        <span class="setting-toggle">
-            <i class="las la-cog"></i>
+    <!-- Scroll Top -->
+    <button id="goTop">
+        <span class="border-progress"></span>
+        <span class="ic-wrap">
+            <span class="icon icon-arrow-caret-right"></span>
         </span>
-        <div class="inner">
-            <div class="overlay"></div>
-            <div class="global-color-option">
-                <span class="close-settings">
-                    <i class="las la-times"></i>
-                </span>
-                <h2>Configuration</h2>
-                <div class="global-color-option-inner">
-                    <p>Colors</p>
-                    <div class="color-boxed">
-                        <a href="#" class="clr-active" onclick="color1();"></a>
-                        <a href="#" onclick="color2();"></a>
-                        <a href="#" onclick="color3();"></a>
-                        <a href="#" onclick="color4();"></a>
-                        <a href="#" onclick="color5();"></a>
-                        <a href="#" onclick="color6();"></a>
-                        <a href="#" onclick="color7();"></a>
-                        <a href="#" onclick="color8();"></a>
-                    </div>
+    </button>
+    <!-- /Scroll Top -->
 
-                    <!--
-
-                    <p>THREE DIMENSIONAL SHAPES</p>
-                    <ul class="themes">
-                        <li><a href="home1.html">Earth Lines Sphere</a></li>
-                        <li><a href="home2.html">3D Abstract Ball</a></li>
-                        <li><a href="home3.html">Water Waves</a></li>
-                        <li><a href="home4.html">Liquids Wavy</a></li>
-                        <li><a href="home6.html">Solid Color</a></li>
-                        <li><a href="home5.html">Simple Strings</a></li>
-
-                        -->
-                    </ul>
-                </div>
+    <!-- Preload -->
+    <div class="preloader overflow-hidden">
+        <div class="site-name"><span>ADESH</span></div>
+        <div class="preloader-gutters">
+            <div class="bar">
+                <div class="inner-bar"></div>
+            </div>
+            <div class="bar">
+                <div class="inner-bar"></div>
+            </div>
+            <div class="bar">
+                <div class="inner-bar"></div>
+            </div>
+            <div class="bar">
+                <div class="inner-bar"></div>
+            </div>
+            <div class="bar">
+                <div class="inner-bar"></div>
+            </div>
+            <div class="bar">
+                <div class="inner-bar"></div>
+            </div>
+            <div class="bar">
+                <div class="inner-bar"></div>
+            </div>
+            <div class="bar">
+                <div class="inner-bar"></div>
             </div>
         </div>
     </div>
+    <!-- /Preload -->
 
-    <div class="responsive-sidebar-menu">
-        <div class="overlay"></div>
-        <div class="sidebar-menu-inner">
-            <div class="menu-wrap">
-                <p>Menu</p>
-                <ul class="menu scroll-nav-responsive d-flex">
-                    <li>
-                        <a class="scroll-to" href="#home">
-                            <i class="las la-home"></i> <span>Home</span>
-                        </a>
-                    </li>
-                    <li>
-                        <a class="scroll-to" href="#about">
-                            <i class="lar la-user"></i> <span>About</span>
-                        </a>
-                    </li>
-                    <li>
-                        <a class="scroll-to" href="#resume">
-                            <i class="las la-briefcase"></i> <span>Resume</span>
-                        </a>
-                    </li>
-                    <li>
-                        <a class="scroll-to" href="#services">
-                            <i class="las la-stream"></i> <span>Services</span>
-                        </a>
-                    </li>
-                    <li>
-                        <a class="scroll-to" href="#skills">
-                            <i class="las la-shapes"></i> <span>Skills</span>
-                        </a>
-                    </li>
-                    <li>
-                        <a class="scroll-to" href="#portfolio">
-                            <i class="las la-grip-vertical"></i> <span>Portfolios</span>
-                        </a>
-                    </li>
-                    <!-- <li>
-                        <a class="scroll-to" href="#testimonial">
-                            <i class="lar la-comment"></i> <span>Testimonial</span>
-                        </a>
-                    </li> -->
-                    <li>
-                        <a class="scroll-to" href="#contact">
-                            <i class="las la-envelope"></i> <span>Contact</span>
-                        </a>
-                    </li>
-                </ul>
-            </div>
-
-
-            <div class="sidebar-social">
-                <p>Social</p>
-                <ul class="social-links d-flex align-items-center">
-                    <li>
-                        <a href="https://twitter.com/uhhdesh" target="_blank"><i class="lab la-twitter"></i></a>
-                    </li>
-                    <li>
-                        <a href="https://dribbble.com/mitosdesign" target="_blank"><i class="lab la-dribbble"></i></a>
-                    </li>
-                    <li>
-                        <a href="https://www.instagram.com/adeshhhh_/" target="_blank"><i
-                                class="lab la-instagram"></i></a>
-                    </li>
-                </ul>
-            </div>
-        </div>
-    </div>
-
-    <ul class="menu scroll-nav d-flex">
-        <li>
-            <a class="scroll-to" href="#home">
-                <span>Home</span> <i class="las la-home"></i>
-            </a>
-        </li>
-        <li>
-            <a class="scroll-to" href="#about">
-                <span>About</span> <i class="lar la-user"></i>
-            </a>
-        </li>
-        <li>
-            <a class="scroll-to" href="#resume">
-                <span>Resume</span> <i class="las la-briefcase"></i>
-            </a>
-        </li>
-        <li>
-            <a class="scroll-to" href="#services">
-                <span>Services</span> <i class="las la-stream"></i>
-            </a>
-        </li>
-        <li>
-            <a class="scroll-to" href="#skills">
-                <span>Skills</span> <i class="las la-shapes"></i>
-            </a>
-        </li>
-        <li>
-            <a class="scroll-to" href="#portfolio">
-                <span>Portfolios</span> <i class="las la-grip-vertical"></i>
-            </a>
-        </li>
-        <!--
-        <li>
-            <a class="scroll-to" href="#testimonial">
-                <span>Testimonial</span> <i class="lar la-comment"></i>
-            </a>
-        
-        </li>
-    -->
-        <li>
-            <a class="scroll-to" href="#contact">
-                <span>Contact</span> <i class="las la-envelope"></i>
-            </a>
-        </li>
-    </ul>
-
-    <div class="left-sidebar">
-        <div class="sidebar-header d-flex align-items-center justify-content-between">
-            <img src="assets/images/aLOGO.png" alt="Logo">
-            <span class="designation">Game Designer & Developer</span>
-        </div>
-        <img class="me" src="assets/images/me.PNG" alt="Me">
-        <h2 class="email">adeshhwadewale@gmail.com</h2>
-        <h2 class="address">Base in Pune, India</h2>
-        <p class="copyright">&copy; 2023 Adesh. All Rights Reserved</p>
-        <ul class="social-profile d-flex align-items-center flex-wrap justify-content-center">
-            <li>
-                <a href="https://twitter.com/uhhdesh" target="_blank"><i class="lab la-twitter"></i></a>
-            </li>
-            <li>
-                <a href="https://dribbble.com/mitosdesign" target="_blank"> <i class="lab la-dribbble"></i></a>
-            </li>
-            <li>
-                <a href="https://www.instagram.com/adeshhhh_/" target="_blank"><i class="lab la-instagram"></i></a>
-            </li>
-            <li>
-                <a href="https://github.com/mito-asw" target="_blank"><i class="lab la-github"></i></a>
-            </li>
-        </ul>
-        <a href="https://www.linkedin.com/in/adesh-wadewale/" class="theme-btn">
-            <i class="las la-envelope"></i> LinkedIn
-        </a>
-    </div>
-
-    <main class="drake-main">
-        <div id="smooth-wrapper">
-            <div id="smooth-content">
-
-                <div class="left-sidebar">
-                    <div class="sidebar-header d-flex align-items-center justify-content-between">
-                        <img src="assets/images/aLOGO.png" alt="Logo">
-                        <span class="designation">Game Designer & Developer</span>
-                    </div>
-                    <img class="me" src="assets/images/me.PNG" alt="Me">
-                    <h2 class="email">adeshhwadewale@gmail.com</h2>
-                    <h2 class="address">Base in Pune, India</h2>
-                    <p class="copyright">&copy; 2023 Adesh. All Rights Reserved</p>
-                    <ul class="social-profile d-flex align-items-center flex-wrap justify-content-center">
-                        <li>
-                            <a href="https://twitter.com/uhhdesh" target="_blank"><i class="lab la-twitter"></i></a>
-                        </li>
-                        <li>
-                            <a href="https://dribbble.com/mitosdesign" target="_blank"><i
-                                    class="lab la-dribbble"></i></a>
-                        </li>
-                        <li>
-                            <a href="https://www.instagram.com/adeshhhh_/" target="_blank"><i
-                                    class="lab la-instagram"></i></a>
-                        </li>
-                        <li>
-                            <a href="https://github.com/mito-asw" target="_blank"><i class="lab la-github"></i></a>
-                        </li>
-                    </ul>
-                    <a href="https://www.linkedin.com/in/adesh-wadewale/" class="theme-btn">
-                        <i class="las la-envelope"></i> LinkedIn
-                    </a>
-                </div>
-
-                <section class="hero-section page-section scroll-to-page" id="home">
-
-                    <div class="custom-container">
-                        <div class="hero-content content-width">
-                            <div class="section-header">
-                                <h4 class="subtitle scroll-animation" data-animation="fade_from_bottom">
-                                    <i class="las la-home"></i> Introduction
-                                </h4>
-                                <h1 class="scroll-animation" data-animation="fade_from_bottom">Hi I am
-                                    <span>Adesh</span>, Game Designer and Developer
-                                </h1>
-                            </div>
-                            <p class="scroll-animation" data-animation="fade_from_bottom">As a game designer and
-                                developer, I am a true creative force in the gaming industry. My passion for crafting
-                                immersive and captivating experiences shines through in every project I undertake. From
-                                the initial concept phase to the final implementation, I pour my heart and soul into
-                                designing games that leave a lasting impact on players.</p>
-                            <a href="#portfolio" class="go-to-project-btn scroll-to scroll-animation"
-                                data-animation="rotate_up">
-                                <img src="assets/images/round-text.png" alt="Rounded Text">
-                                <i class="las la-arrow-down"></i>
+    <main id="wrapper">
+        <!-- Header -->
+        <header class="tf-header">
+            <div class="header-inner">
+                <div class="container">
+                    <div class="row">
+                        <div class="col-6 col-md-1">
+                            <a href="index.html" class="logo-site">
+                                <i class="icon icon-davies-logo"></i>
                             </a>
-
-                            <div class="facts d-flex">
-                                <div class="left scroll-animation" data-animation="fade_from_left">
-                                    <h1>2+</h1>
-                                    <p>Years of <br>Personal Experience</p>
-                                </div>
-                                <div class="right scroll-animation" data-animation="fade_from_right">
-                                    <h1>3+</h1>
-                                    <p>projects/prototypes completed over <br>Unity and Unreal Engine</p>
-                                </div>
+                        </div>
+                        <div class="col-7 d-none d-md-block">
+                            <div class="box-navigation">
+                                <ul class="nav-menu-main">
+                                    <li class="menu-item"><a href="#workScroll" class="item-link link text-caption"><span>01
+                                                /</span>WORKS</a></li>
+                                    <li class="menu-item"><a href="#serviceScroll" class="item-link link text-caption"><span>02
+                                                /</span>SERVICES</a>
+                                    </li>
+                                    <li class="menu-item"><a href="#aboutScroll" class="item-link link text-caption"><span>03
+                                                /</span>ABOUT</a></li>
+                                    <li class="menu-item"><a href="#contactScroll" class="item-link link text-caption"><span>04
+                                                /</span>CONTACT</a>
+                                    </li>
+                                </ul>
                             </div>
                         </div>
-                    </div>
-                </section>
-
-                <section class="about-area page-section scroll-to-page" id="about">
-                    <div class="custom-container">
-                        <div class="about-content content-width">
-                            <div class="section-header">
-                                <h4 class="subtitle scroll-animation" data-animation="fade_from_bottom">
-                                    <i class="lar la-user"></i> About me
-                                </h4>
-                                <h1 class="scroll-animation" data-animation="fade_from_bottom">Behind every
-                                    Game designer & developer
-                                    there's a<br>
-                                    <span>Gamer</span>
-                                </h1>
-                            </div>
-                            <p class="scroll-animation" data-animation="fade_from_bottom">As a child, I was absolutely
-                                mesmerized by the enchanting worlds and thrilling adventures that video games offered.
-                                Hours would fly by as I delved into various virtual realms, conquering challenges and
-                                getting lost in the magic of digital storytelling. But amidst the excitement of playing,
-                                a spark of curiosity was ignited within me - a burning desire to unravel the secrets
-                                behind the creation of these captivating virtual worlds.
-                                As I grew older, my fascination with video games only intensified, and my curiosity led
-                                me to explore the world of game design and development.</p>
-
-                          <!--  <div class="section-header">
-                                <h4 class="subtitle scroll-animation" data-animation="fade_from_bottom">
-                                    <i class="lar la-user"></i> About me
-                                </h4>
-                                <h1 class="scroll-animation" data-animation="fade_from_bottom">Behind every
-                                    Game designer & developer
-                                    there's a<br>
-                                    <span>Gamer</span>
-                                </h1>
-                            </div>
-                            <p class="scroll-animation" data-animation="fade_from_bottom">As a child, I was absolutely
-                                mesmerized by the enchanting worlds and thrilling adventures that video games offered.
-                                Hours would fly by as I delved into various virtual realms, conquering challenges and
-                                getting lost in the magic of digital storytelling. But amidst the excitement of playing,
-                                a spark of curiosity was ignited within me - a burning desire to unravel the secrets
-                                behind the creation of these captivating virtual worlds.
-                                As I grew older, my fascination with video games only intensified, and my curiosity led
-                                me to explore the world of game design and development.</p>
-                        </div>
-                    </div>
-                    -->
-                </section>
-
-
-                <section class="resume-area page-section scroll-to-page" id="resume">
-                    <div class="custom-container">
-                        <div class="resume-content content-width">
-                            <div class="section-header">
-                                <h4 class="subtitle scroll-animation" data-animation="fade_from_bottom">
-                                    <i class="las la-briefcase"></i> Resume
-                                </h4>
-                                <h1 class="scroll-animation" data-animation="fade_from_bottom">My<br>
-                                    <span>Education</span>
-                                </h1>
-                            </div>
-
-                            <div class="resume-timeline">
-                                <div class="item scroll-animation" data-animation="fade_from_right">
-                                    <span class="date">2021 - 2024 </span>
-                                    <h2>Bachelor of Computer Application in Game Development </h2>
-                                    <p>Seamedu School Of Pro-Experssionism, Pune</p>
-
-                                </div>
-                                <div class="item scroll-animation" data-animation="fade_from_right">
-                                    <span class="date">2019 - 2021</span>
-                                    <h2>High School Graduation in Computer Science</h2>
-                                    <p>Fergusson Junior College, Pune</p>
-
-
-                                </div>
-
-                            </div>
-
-                        </div>
-                    </div>
-                </section>
-
-
-                <section class="services-area page-section scroll-to-page" id="services">
-                    <div class="custom-container">
-                        <div class="services-content content-width">
-                            <div class="section-header">
-                                <h4 class="subtitle scroll-animation" data-animation="fade_from_bottom">
-                                    <i class="las la-stream"></i> Services
-                                </h4>
-                                <h1 class="scroll-animation" data-animation="fade_from_bottom">My
-                                    <span>Specializations</span>
-                                </h1>
-                            </div>
-
-                            <div class="services-items">
-                                <div class="service-item scroll-animation" data-animation="fade_from_bottom">
-                                    <i class="las la-bezier-curve"></i>
-                                    <h2>Design</h2>
-                                    <p>I have designed and developed games for Unity and Unreal with unique ideas </p>
-
-                                </div>
-                                <div class="service-item scroll-animation" data-animation="fade_from_bottom">
-                                    <i class="las la-code"></i>
-                                    <h2>Development</h2>
-                                    <p>I am skilled in C#, C++, HTML & CSS and JavaScript </p>
-                                </div>
-                                <div class="service-item scroll-animation" data-animation="fade_from_bottom">
-                                    <i class="las la-code"></i>
-                                    <h2>Applied Art</h2>
-                                 <p> I'm an experienced UI/UX and graphic designer, dedicated to creating visually appealing and user-friendly interfaces. My collaborative approach ensures designs align seamlessly with both user needs and strategic business goals. </p>
-                                </div>
-                                <div class="service-item scroll-animation" data-animation="fade_from_bottom">
-                                    <i class="las la-bezier-curve"></i>
-                                    <h2>Marketing and Research</h2>
-                                    <p>I have completed my Internship program in Beautéfluence Media Co</p>
-
-                                </div>
-                            </div>
-
-                        </div>
-                    </div>
-                </section>
-
-
-                <section class="skills-area page-section scroll-to-page" id="skills">
-                    <div class="custom-container">
-                        <div class="skills-content content-width">
-                            <div class="section-header">
-                                <h4 class="subtitle scroll-animation" data-animation="fade_from_bottom">
-                                    <i class="las la-shapes"></i>Skills
-                                </h4>
-                                <h1 class="scroll-animation" data-animation="fade_from_bottom">My
-                                    <span>Advantages</span>
-                                </h1>
-                            </div>
-
-                            <div class="row skills text-center">
-                                <div class="col-md-3 scroll-animation" data-animation="fade_from_left">
-                                    <div class="skill">
-                                        <div class="skill-inner">
-                                            <img src="assets/images/UE.png" alt="Figma">
-                                            <h1 class="percent"></h1>
-                                        </div>
-                                        <p class="name">Unreal </p>
-                                    </div>
-                                </div>
-                                <div class="col-md-3 scroll-animation" data-animation="fade_from_bottom">
-                                    <div class="skill">
-                                        <div class="skill-inner">
-                                            <img src="assets/images/Unity.png" alt="Framer">
-                                            <h1 class="percent"></h1>
-                                        </div>
-                                        <p class="name">Unity </p>
-                                    </div>
-                                </div>
-                                <div class="col-md-3 scroll-animation" data-animation="fade_from_top">
-                                    <div class="skill">
-                                        <div class="skill-inner">
-                                            <img src="assets/images/C++.png" alt="Webflow">
-                                            <h1 class="percent"></h1>
-                                        </div>
-                                        <p class="name">C++</p>
-                                    </div>
-                                </div>
-                                <div class="col-md-3 scroll-animation" data-animation="fade_from_right">
-                                    <div class="skill">
-                                        <div class="skill-inner">
-                                            <img src="assets/images/CSharp.png" alt="React">
-                                            <h1 class="percent"></h1>
-                                        </div>
-                                        <p class="name">C#</p>
-                                    </div>
-                                </div>
-                                <div class="col-md-3 scroll-animation" data-animation="fade_from_left">
-                                    <div class="skill">
-                                        <div class="skill-inner">
-                                            <img src="assets/images/Photoshop.png" alt="WordPress">
-                                            <h1 class="percent"></h1>
-                                        </div>
-                                        <p class="name">Photoshop</p>
-                                    </div>
-                                </div>
-                                <div class="col-md-3 scroll-animation" data-animation="fade_from_bottom">
-                                    <div class="skill">
-                                        <div class="skill-inner">
-                                            <img src="assets/images/Premiere.png" alt="Laravel/PHP">
-                                            <h1 class="percent"></h1>
-                                        </div>
-                                        <p class="name">Premier</p>
-
-                                    </div>
-
-                                </div>
-                                <div class="col-md-3 scroll-animation" data-animation="fade_from_bottom">
-                                    <div class="skill">
-                                        <div class="skill-inner">
-                                            <img src="assets/images/HTML.png" alt="Laravel/PHP">
-                                            <h1 class="percent"></h1>
-                                        </div>
-                                        <p class="name">HTML</p>
-
-                                    </div>
-
-                                </div>
-                                <div class="col-md-3 scroll-animation" data-animation="fade_from_bottom">
-                                    <div class="skill">
-                                        <div class="skill-inner">
-                                            <img src="assets/images/CSS.png" alt="Laravel/PHP">
-                                            <h1 class="percent"></h1>
-                                        </div>
-                                        <p class="name">CSS</p>
-
-                                    </div>
-
-                                </div>
-                                <div class="col-md-3 scroll-animation" data-animation="fade_from_bottom">
-                                    <div class="skill">
-                                        <div class="skill-inner">
-                                            <img src="assets/images/figma.png" alt="Laravel/PHP">
-                                            <h1 class="percent"></h1>
-                                        </div>
-                                        <p class="name">Figma</p>
-
-                                    </div>
-
-                                </div>
-
-                            </div>
-
-                        </div>
-                    </div>
-                </section>
-
-
-                <section class="portfolio-area page-section scroll-to-page" id="portfolio">
-                    <div class="custom-container">
-                        <div class="portfolio-content content-width">
-                            <div class="section-header">
-                                <h4 class="subtitle scroll-animation" data-animation="fade_from_bottom">
-                                    <i class="las la-grip-vertical"></i> portfolio
-                                </h4>
-                                <h1 class="scroll-animation" data-animation="fade_from_bottom">Featured
-                                    <span>Projects</span>
-                                </h1>
-                                <p>Click on the video titles below to check the projects</p>
-                            </div>
-
-                            <!---->
-                            <div class="row portfolio-items">
-                                <div class="col-md-12 scroll-animation" data-animation="fade_from_bottom">
-                                    <div class="portfolio-item portfolio-full">
-                                        <div class="portfolio-item-inner">
-                                            <a href="assets/images/MainScreen.png" data-lightbox="example-1">
-                                                <img src="assets/images/MainScreen.png" alt="Portfolio">
-                                            </a>
-
-                                            <ul class="portfolio-categories">
-                                                <li>
-                                                    <a href="#">Unreal Enigne</a>
-                                                </li>
-                                                <li>
-                                                    <a href="#">C++</a>
-                                                </li>
-                                                <li>
-                                                    <a href="#">Visual Scripting</a>
-                                                </li>
-                                            </ul>
-                                        </div>
-                                        <h2><a href="https://youtu.be/htuMRdv7fj0" target="_blank">Grapple Hook in
-                                                Unreal Engine</a></h2>
-                                    </div>
-                                </div>
-
-                                <br>
-
-                                <div class="col-md-6 scroll-animation" data-animation="fade_from_left">
-                                    <div class="portfolio-item portfolio-half">
-                                        <div class="portfolio-item-inner">
-                                            <a href="assets/images/Obj.png" data-lightbox="example-1">
-                                                <img src="assets/images/Obj.png" alt="Portfolio">
-                                            </a>
-
-                                            <img src="assets/images/portfolio2.jpg" alt="Portfolio">
-
-                                            <ul class="portfolio-categories">
-                                                <li>
-                                                    <a href="#">Unreal Engine</a>
-                                                </li>
-                                                <li>
-                                                    <a href="#">Visual Scriptings</a>
-                                                </li>
-                                            </ul>
-                                        </div>
-                                        <h2><a href="https://youtu.be/kte9pbRiBXw" target="_blank">Object Destruction,
-                                                Pawn and Damage</a></h2>
-                                    </div>
-                                </div>
-
-                                <br>
-
-                                <div class="col-md-6 scroll-animation" data-animation="fade_from_right">
-                                    <div class="portfolio-item portfolio-half">
-                                        <div class="portfolio-item-inner">
-                                            <a href="assets/images/Points.png" data-lightbox="example-1">
-                                                <img src="assets/images/Points.png" alt="Portfolio">
-                                            </a>
-
-                                            <ul class="portfolio-categories">
-                                                <li>
-                                                    <a href="#">Unreal Engine</a>
-                                                </li>
-                                                <li>
-                                                    <a href="#">Visual Scripting</a>
-                                                </li>
-                                            </ul>
-                                        </div>
-                                        <h2><a href="https://youtu.be/oEtHhLnq2g0" target="_blank">Points Collection</a>
-                                        </h2>
-                                    </div>
-                                </div>
-
-                                <div class="col-md-6 scroll-animation" data-animation="fade_from_right">
-                                    <div class="portfolio-item portfolio-half">
-                                        <div class="portfolio-item-inner">
-                                            <a href="assets/images/Points.png" data-lightbox="example-1">
-                                                <img src="assets/images/gamedesign.jpg" alt="Portfolio">
-                                            </a>
-
-                                            <ul class="portfolio-categories">
-                                                
-                                                <li>
-                                                    <a href="#">Portfolio</a>
-                                                </li>
-                                            </ul>
-                                        </div>
-                                        <h2><a href="https://github.com/mito-asw/GameDesign.git" target="_blank">Game Design</a>
-                                        </h2>
-                                    </div>
-                                </div>
-
-                                <div class="col-md-6 scroll-animation" data-animation="fade_from_right">
-                                    <div class="portfolio-item portfolio-half">
-                                        <div class="portfolio-item-inner">
-                                            <a href="assets/images/Points.png" data-lightbox="example-1">
-                                                <img src="assets/images/youtube.jpg" alt="Portfolio">
-                                            </a>
-
-                                            <ul class="portfolio-categories">
-                                               
-                                                
-                                            </ul>
-                                        </div>
-                                        <h2><a href="https://youtube.com/@GameDevMito?si=MbDUE4qgUsinCHoH" target="_blank">Youtube</a>
-                                        </h2>
-                                    </div>
-                                </div>
-                                <br>
-
-                                <div class="col-md-12 scroll-animation" data-animation="fade_from_bottom">
-                                    <div class="portfolio-item portfolio-half">
-                                        <div class="portfolio-item-inner">
-                                            <a href="assets/images/FPS.png" data-lightbox="example-1">
-                                                <img src="assets/images/FPS.png" alt="portfolio">
-                                            </a>
-
-                                            <ul class="portfolio-categories">
-                                                <li>
-                                                    <a href="#">Unreal Engine 5</a>
-                                                </li>
-                                                <li>
-                                                    <a href="#">Visual Scripting</a>
-                                                </li>
-                                                <li>
-                                                    <a href="#">C++</a>
-                                                </li>
-                                            </ul>
-                                        </div>
-                                        <h2><a href="https://youtu.be/icOQDTuPkvU" target="_blank">FPS Prototype With
-                                                Regenerating Armor, Health Component and UI</a></h2>
-                                    </div>
-                                </div>
-
-                                <br>
-
-                                <div class="col-md-12 scroll-animation" data-animation="fade_from_bottom">
-                                    <div class="portfolio-item portfolio-half">
-                                        <div class="portfolio-item-inner">
-                                            <a href="assets/images/DS.png" data-lightbox="example-1">
-                                                <img src="assets/images/DS.png" alt="portfolio">
-                                            </a>
-
-                                            <ul class="portfolio-categories">
-                                                <li>
-                                                    <a href="#">Unity 2D</a>
-                                                </li>
-                                                <li>
-                                                    <a href="#">C#</a>
-                                                </li>
-                                            </ul>
-                                        </div>
-                                        <h2><a href="https://youtu.be/HQlLMAVuklc" target="_blank">Demon Slayer 2D Game
-                                                Prototype | Crafting UI/UX Masterpiece from Scratch</a></h2>
-                                    </div>
-
-                                    <br>
-
-                                <div class="col-md-12 scroll-animation" data-animation="fade_from_bottom">
-                                    <div class="portfolio-item portfolio-half">
-                                        <div class="portfolio-item-inner">
-                                            <a href="assets/images/DS.png" data-lightbox="example-1">
-                                                <img src="assets/images/FantasyIsalnd.png" alt="portfolio">
-                                            </a>
-
-                                            <ul class="portfolio-categories">
-                                                <li>
-                                                    <a href="#">Unity</a>
-                                                </li>
-                                                <li>
-                                                    <a href="#">UI</a>
-                                                </li>
-                                            </ul>
-                                        </div>
-                                        <h2><a href="https://youtu.be/sBSMvvGe_c4" target="_blank">Fantasy Island Main Menu UI Design</a></h2>
-                                    </div>
-
-                                    <br>
-                                    
-                                    <div class="portfolio-item portfolio-half">
-                                        <div class="portfolio-item-inner">
-                                            <a href="assets/images/Terrain.png" data-lightbox="example-1">
-                                                <img src="assets/images/Terrain.png" alt="portfolio">
-                                            </a>
-
-                                            <ul class="portfolio-categories">
-                                                <li>
-                                                    <a href="#">Unity 3D</a>
-                                                </li>
-                                                <li>
-                                                    <a href="#">Environment</a>
-                                                </li>
-                                            </ul>
-                                        </div>
-                                        <h2><a href="https://youtu.be/kII1-oKWsAE" target="_blank">Unity 3D Environment Showcase </a></h2>
-                                    </div>
-
-                                    <br>
-
-                                    <div class="portfolio-item portfolio-half">
-                                        <div class="portfolio-item-inner">
-                                            <a href="assets/images/ios.png" data-lightbox="example-1">
-                                                <img src="assets/images/ios.png" alt="portfolio">
-                                            </a>
-
-                                            <ul class="portfolio-categories">
-                                                <li>
-                                                    <a href="#">Unity</a>
-                                                </li>
-                                                <li>
-                                                    <a href="#">Online Services</a>
-                                                </li>
-                                            </ul>
-                                        </div>
-                                        <h2><a href="https://youtu.be/OVgH_tLUwYM" target="_blank">Unity Online Services Integration Showcase</a></h2>
-                                    </div>
-                                </div>
-                            </div>
-
-                        </div>
-                    </div>
-
-                    
-                </section>
-
-
-                <!--  
-                <section class="testimonial-area page-section scroll-to-page" id="testimonial">
-                    <div class="custom-container">
-                        <div class="testimonial-content content-width">
-                            <div class="section-header">
-                                <h4 class="subtitle scroll-animation" data-animation="fade_from_bottom">
-                                    <i class="lar la-comment"></i> testimonial
-                                </h4>
-                                <h1 class="scroll-animation" data-animation="fade_from_bottom">Trusted by <span>Hundered
-                                        Clients</span></h1>
-                            </div>
-
-                            <div class="testimonial-slider-wrap scroll-animation" data-animation="fade_from_bottom">
-                                <div class="owl-carousel testimonial-slider owl-theme">
-                                    <div class="testimonial-item">
-                                        <div class="testimonial-item-inner">
-                                            <div class="author d-flex align-items-center">
-                                                <img src="assets/images/testimonial-1.jpg" alt="portfolio">
-                                                <div class="right">
-                                                    <h3>Paublo Dybala</h3>
-                                                    <p class="designation">CEO of <span>IBM Global</span></p>
-                                                </div>
-                                            </div>
-                                            <p>“Drake - A Developer with the creativity, professional and
-                                                master of code. Much more than what i'm expect.
-                                                High quality product & flexiable price. Recommended!.”</p>
-
-                                            <a href="#" class="project-btn">Project</a>
-                                        </div>
-                                    </div>
-                                    <div class="testimonial-item">
-                                        <div class="testimonial-item-inner">
-                                            <div class="author d-flex align-items-center">
-                                                <img src="assets/images/testimonial-2.jpg" alt="portfolio">
-                                                <div class="right">
-                                                    <h3>Christina Morillo</h3>
-                                                    <p class="designation">Product Management of <span>Invision App
-                                                            Inc</span></p>
-                                                </div>
-                                            </div>
-                                            <p>“Drake was a real pleasure to work with and we look
-                                                forward to working with him again. He's definitely the kind of
-                                                designer that you can trust with any project from A-Z.”</p>
-
-                                            <a href="#" class="project-btn">Project</a>
-                                        </div>
-                                    </div>
-                                    <div class="testimonial-item">
-                                        <div class="testimonial-item-inner">
-                                            <div class="author d-flex align-items-center">
-                                                <img src="assets/images/testimonial-3.jpg" alt="portfolio">
-                                                <div class="right">
-                                                    <h3>Phil Foden</h3>
-                                                    <p class="designation">Director of <span>Envato LLC</span></p>
-                                                </div>
-                                            </div>
-                                            <p>“Extremely profressional and fast service!. Drake is a master
-                                                of code and he also very creative. We done 3 projects with
-                                                him and certain will continue.”</p>
-
-                                            <a href="#" class="project-btn">Project</a>
-                                        </div>
-                                    </div>
-                                </div>
-                                <div class="testimonial-footer-nav">
-                                    <div class="testimonial-nav d-flex align-items-center">
-                                        <button class="prev"><i class="las la-angle-left"></i></button>
-                                        <div id="testimonial-slide-count"></div>
-                                        <button class="next"><i class="las la-angle-right"></i></button>
-                                    </div>
-                                </div>
-                            </div>
-
-                            <div class="clients-logos">
-                                <h4 class="scroll-animation" data-animation="fade_from_bottom">work with 60+ brands
-                                    worldwide</h4>
-                                <div class="row align-items-center">
-                                    <div class="col-md-3 scroll-animation" data-animation="fade_from_left">
-                                        <img src="assets/images/client-1.png" alt="client">
-                                    </div>
-                                    <div class="col-md-3 scroll-animation" data-animation="fade_from_bottom">
-                                        <img src="assets/images/client-2.png" alt="client">
-                                    </div>
-                                    <div class="col-md-3 scroll-animation" data-animation="fade_from_top">
-                                        <img src="assets/images/client-3.png" alt="client">
-                                    </div>
-                                    <div class="col-md-3 scroll-animation" data-animation="fade_from_right">
-                                        <img src="assets/images/client-4.png" alt="client">
-                                    </div>
-                                    <div class="col-md-3 scroll-animation" data-animation="fade_from_left">
-                                        <img src="assets/images/client-5.png" alt="client">
-                                    </div>
-                                    <div class="col-md-3 scroll-animation" data-animation="fade_from_bottom">
-                                        <img src="assets/images/client-6.png" alt="client">
-                                    </div>
-                                    <div class="col-md-3 scroll-animation" data-animation="fade_from_top">
-                                        <img src="assets/images/client-7.png" alt="client">
-                                    </div>
-                                    <div class="col-md-3 scroll-animation" data-animation="fade_from_right">
-                                        <img src="assets/images/client-8.png" alt="client">
-                                    </div>
-                                </div>
-                            </div>
-
-                        </div>
-                    </div>
-                </section>
-
-
-                <section class="pricing-area page-section scroll-to-page" id="pricing">
-                    <div class="custom-container">
-                        <div class="pricing-content content-width">
-                            <div class="section-header">
-                                <h4 class="subtitle scroll-animation" data-animation="fade_from_bottom">
-                                    <i class="las la-dollar-sign"></i> pricing
-                                </h4>
-                                <h1 class="scroll-animation" data-animation="fade_from_bottom">My <span>Pricing</span>
-                                </h1>
-                            </div>
-
-                            <div class="pricing-table-items">
-                                <div class="row">
-                                    <div class="col-md-6 scroll-animation" data-animation="fade_from_left">
-                                        <div class="pricing-table">
-                                            <div class="pricing-table-header">
-                                                <div class="top d-flex justify-content-between align-items-start">
-                                                    <h4>basic</h4>
-                                                    <p class="text-right">Have design ready to build?<br>
-                                                        or small budget</p>
-                                                </div>
-                                                <h1>$59 <span>/ hour</span></h1>
-                                            </div>
-                                            <ul class="feature-lists">
-                                                <li>Need your wireframe</li>
-                                                <li>Design with Figma, Framer</li>
-                                                <li>Implement with Webflow, React, WordPress, Laravel/PHP</li>
-                                                <li>Remote/Online</li>
-                                                <li>Work in business days, no weekend.</li>
-                                                <li>Support 6 months</li>
-                                            </ul>
-                                            <a href="#" class="theme-btn">pick this package</a>
-                                        </div>
-                                    </div>
-                                    <div class="col-md-6 scroll-animation" data-animation="fade_from_right">
-                                        <div class="pricing-table">
-                                            <div class="pricing-table-header">
-                                                <div class="top d-flex justify-content-between align-items-start">
-                                                    <h4>premium</h4>
-                                                    <p class="text-right">Not have any design?<br>
-                                                        Leave its for me</p>
-                                                </div>
-                                                <h1>$129 <span>/ hour</span></h1>
-                                            </div>
-                                            <ul class="feature-lists">
-                                                <li>Don't need wireframe or anything</li>
-                                                <li>Design with Figma, Framer from scratch</li>
-                                                <li>Implement with Webflow, React, WordPress, Laravel/PHP</li>
-                                                <li>Remote/Online</li>
-                                                <li>Work with both weekend</li>
-                                                <li>Support 12 months</li>
-                                                <li>Your project alway be priority</li>
-                                                <li>Customer care gifts</li>
-                                            </ul>
-                                            <a href="#" class="theme-btn">pick this package</a>
-                                        </div>
-                                    </div>
-                                </div>
-                                <p class="info scroll-animation" data-animation="fade_from_bottom">
-                                    Don't find any package match with your plan!<br>
-                                    Want to setup a new tailor-made package for only you?. <a href="#">Contact Us</a>
+                        <div class="col-3 col-md-2 d-none d-sm-block">
+                            <div class="header-contact">
+                                <a href="mailto:adeshhwadewale@gmail.com" class="link text-caption">EMAIL ADESH</a>
+                                <p class="text-caption">
+                                    IST <span class="clock"></span>
                                 </p>
                             </div>
-
+                        </div>
+                        <div class="col-6 col-sm-3 col-md-2 d-flex justify-content-end align-items-start">
+                            <button type="button" class="btn-mobile-menu open-mb-menu text-caption text-white link">
+                                <i class="icon icon-menu"></i>
+                                MENU
+                            </button>
                         </div>
                     </div>
-                </section>
--->
-
-                <section class="contact-area page-section scroll-content" id="contact">
-                    <div class="custom-container">
-                        <div class="contact-content content-width">
-                            <div class="section-header">
-                                <h4 class="subtitle scroll-animation" data-animation="fade_from_bottom">
-                                    <i class="las la-dollar-sign"></i> contact
-                                </h4>
-                                <h1 class="scroll-animation" data-animation="fade_from_bottom">Let's Work
-                                    <span>Together!</span>
-                                </h1>
+                </div>
+            </div>
+        </header>
+        <!-- /Header -->
+        <!-- Hero Banner -->
+        <div class="section-hero-v1">
+            <div class="overlay"></div>
+            <div class="bg-video">
+                <video class="" muted="" autoplay="" loop="" playsinline="">
+                    <source src="assets/images/video/corridor.webm" type="video/mp4">
+                </video>
+                <div class="video-overlay"></div>
+                <div class="video-overlay-2"></div>
+                <div class="video-overlay-2"></div>
+            </div>
+            <div class="content-wrap">
+                <div class="container">
+                    <div class="row">
+                        <div class="col-md-8">
+                            <div class="col-left">
+                                <ul class="tf-list vertical text-caption fw-medium ">
+                                    <li><a href="#" class="link effectFade fadeUp">GAME DEVELOPER</a></li>
+                                    <li><a href="#" class="link effectFade fadeUp">VR DEVELOPER</a></li>
+                                    <li><a href="#" class="link effectFade fadeUp">GRAPHIC DESIGNER</a></li>
+                                    <li><a href="#" class="link effectFade fadeUp">IT SUPPORT</a></li>
+                                </ul>
+                                <div class="davies-large">
+                                    <div class="effectFade fadeRotateX">
+                                        ADESH<span class="text-primary">_</span>
+                                    </div>
+                                </div>
                             </div>
-                            <h3 class="scroll-animation" data-animation="fade_from_bottom">adeshhwadewale@gmail.com</h3>
-                            <p id="required-msg">* Marked fields are required to fill.</p>
-
-                            <form class="contact-form scroll-animation" data-animation="fade_from_bottom" method="POST"
-                                action="https://wpriverthemes.com/HTML/drake/mailer.php">
-                                <div class="alert alert-success messenger-box-contact__msg" style="display: none"
-                                    role="alert">
-                                    Your message was sent successfully.
+                        </div>
+                        <div class="col-md-4">
+                            <div class="col-right">
+                                <div class="top text-caption fw-medium d-flex justify-content-between align-items-center effectFade">
+                                    <p class="title text-has-dot ">
+                                        <span class="br-dot"></span>
+                                        GAME &amp; VR DEVELOPMENT
+                                    </p>
+                                    <span>
+                                        © 2026
+                                    </span>
                                 </div>
-                                <div class="row">
-                                    <div class="col-md-6">
-                                        <div class="input-group">
-                                            <label for="full-name">full Name <sup>*</sup></label>
-                                            <input type="text" name="full-name" id="full-name"
-                                                placeholder="Your Full Name">
-                                        </div>
-                                    </div>
-                                    <div class="col-md-6">
-                                        <div class="input-group">
-                                            <label for="email">Email <sup>*</sup></label>
-                                            <input type="email" name="email" id="email" placeholder="Your email adress">
-                                        </div>
-                                    </div>
-                                    <div class="col-md-6">
-                                        <div class="input-group">
-                                            <label for="phone-number">phone <span>(optional)</span></label>
-                                            <input type="text" name="phone-number" id="phone-number"
-                                                placeholder="Your number phone">
-                                        </div>
-                                    </div>
-                                    <div class="col-md-6">
-                                        <div class="input-group">
-                                            <label for="subject">subject <sup>*</sup></label>
-                                            <select name="subject" id="subject">
-                                                <option value="">Select a subject</option>
-                                                <option value="subject1">Game Design</option>
-                                                <option value="subject2">Game Development</option>
-                                                <option value="subject3">Web Design</option>
-                                            </select>
-                                        </div>
-                                    </div>
-                                    <div class="col-md-12">
-                                        <div class="input-group">
-                                            <label for="budget">your budget <span>(optional)</span></label>
-                                            <input type="number" name="budget" id="budget"
-                                                placeholder="A range budget for your project">
-                                        </div>
-                                    </div>
-                                    <div class="col-md-12">
-                                        <div class="input-group">
-                                            <label for="message">message</label>
-                                            <textarea name="message" id="message"
-                                                placeholder="Write your message here ..."></textarea>
-                                        </div>
-                                    </div>
-                                    <div class="col-md-12">
-                                        <div class="input-group upload-attachment">
-                                            <div>
-                                                <label for="upload-attachment">
-                                                    <i class="las la-cloud-upload-alt"></i> add an attachment
-                                                    <input type="file" name="file" id="upload-attachment">
-                                                </label>
-
-                                            </div>
-
-                                        </div>
-                                    </div>
-                                    <div class="col-md-12">
-                                        <div class="input-group submit-btn-wrap">
-                                            <button class="theme-btn" name="submit" type="submit" id="submit-form">send
-                                                message</button>
-                                        </div>
+                                <div class="bot">
+                                    <p class="desc text-white-64 effectFade fadeRight view-visible">
+                                        I’m Adesh Wadewale, a game development graduate and founder of Vagabond Studios. I create VR prototypes and architectural showcases using Unreal Engine and Meta Quest 2.
+                                    </p>
+                                    <div class="effectFade fadeRight view-visible">
+                                        <a href="#contactScroll" class="tf-btn ">
+                                            START A PROJECT
+                                        </a>
                                     </div>
                                 </div>
-                            </form>
-
+                            </div>
                         </div>
                     </div>
-                </section>
+                </div>
             </div>
         </div>
+        <!-- /Hero Banner -->
+        <!-- Select Work -->
+        <div class="section-selected-work flat-spacing pb-0" id="workScroll">
+            <div class="bg-img effectFade fadeUp">
+                <img loading="lazy" width="1440" height="720" src="assets/images/item/mountain.png" alt="Image">
+            </div>
+            <div class="content-wrap-1 wrap-list-btn">
+                <div class="container">
+                    <div class="row">
+                        <div class="col-md-4">
+                            <div class="col-left mb-md-0">
+                                <p class="mini-title text-caption text-white-64 effectFade fadeUp">
+                                    MY WORKS
+                                </p>
+                                <div class="position-relative effectFade fadeUp no-div">
+                                    <div class="slick-nav">
+                                        <!-- Clone 1 -->
+                                        <div>
+                                            <p class="text-slide text-display-2 fw-semibold">Graffiti Glide</p>
+                                        </div>
+                                        <div>
+                                            <p class="text-slide text-display-2 fw-semibold">VR Showcases</p>
+                                        </div>
+                                        <div>
+                                            <p class="text-slide text-display-2 fw-semibold">Ad Campaigns</p>
+                                        </div>
+                                        <!-- Clone 2 -->
+                                        <div>
+                                            <p class="text-slide text-display-2 fw-semibold">Graffiti Glide</p>
+                                        </div>
+                                        <div>
+                                            <p class="text-slide text-display-2 fw-semibold">VR Showcases</p>
+                                        </div>
+                                        <div>
+                                            <p class="text-slide text-display-2 fw-semibold">Ad Campaigns</p>
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                        <div class="col-md-8">
+                            <div class="col-right">
+                                <div class="slick-for">
+                                    <!-- Clone 1 -->
+                                    <div>
+                                        <div class="image effectFade fadeZoom">
+                                            <img src="assets/images/section/work-graffiti.jpg" alt="Graffiti Glide, a 2D endless runner made in Unity">
+                                            <button type="button" class="work-video-btn" data-video-modal="gg-modal" aria-haspopup="dialog" aria-controls="gg-modal">
+                                                <span class="play" aria-hidden="true"></span>
+                                                WATCH GAMEPLAY
+                                            </button>
+                                        </div>
+                                    </div>
+                                    <div>
+                                        <div class="image">
+                                            <img src="assets/images/section/work-vr.jpg" alt="VR anatomy showcase built in Unreal Engine">
+                                            <button type="button" class="work-video-btn js-open-videos" aria-haspopup="dialog" aria-controls="wv-modal">
+                                                <span class="play" aria-hidden="true"></span>
+                                                WATCH VIDEOS
+                                            </button>
+                                        </div>
+                                    </div>
+                                    <div>
+                                        <div class="image">
+                                            <img src="assets/images/section/work-ads.jpg" alt="Advertising graphics made for Shruti Infosys">
+                                            <button type="button" class="work-video-btn js-open-graphics" aria-haspopup="dialog" aria-controls="wg-modal">
+                                                <span class="play" aria-hidden="true"></span>
+                                                VIEW GRAPHICS
+                                            </button>
+                                        </div>
+                                    </div>
+                                    <!-- Clone 2 -->
+                                    <div>
+                                        <div class="image">
+                                            <img src="assets/images/section/work-graffiti.jpg" alt="Graffiti Glide, a 2D endless runner made in Unity">
+                                            <button type="button" class="work-video-btn" data-video-modal="gg-modal" aria-haspopup="dialog" aria-controls="gg-modal">
+                                                <span class="play" aria-hidden="true"></span>
+                                                WATCH GAMEPLAY
+                                            </button>
+                                        </div>
+                                    </div>
+                                    <div>
+                                        <div class="image">
+                                            <img src="assets/images/section/work-vr.jpg" alt="VR anatomy showcase built in Unreal Engine">
+                                            <button type="button" class="work-video-btn js-open-videos" aria-haspopup="dialog" aria-controls="wv-modal">
+                                                <span class="play" aria-hidden="true"></span>
+                                                WATCH VIDEOS
+                                            </button>
+                                        </div>
+                                    </div>
+                                    <div>
+                                        <div class="image">
+                                            <img src="assets/images/section/work-ads.jpg" alt="Advertising graphics made for Shruti Infosys">
+                                            <button type="button" class="work-video-btn js-open-graphics" aria-haspopup="dialog" aria-controls="wg-modal">
+                                                <span class="play" aria-hidden="true"></span>
+                                                VIEW GRAPHICS
+                                            </button>
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            <div class="content-wrap-2">
+                <div class="container position-relative z-5">
+                    <div class="row">
+                        <div class="col-md-4">
+                            <ul class="work-tag">
+                                <!-- Clone 1 -->
+                                <li>
+                                    <div class="group-btn">
+                                        <a href="#" class="tf-btn style-2">
+                                            UNITY
+                                        </a>
+                                        <a href="#" class="tf-btn style-2">
+                                            C#
+                                        </a>
+                                    </div>
+                                </li>
+                                <li>
+                                    <div class="group-btn">
+                                        <a href="#" class="tf-btn style-2">
+                                            UNREAL ENGINE
+                                        </a>
+                                        <a href="#" class="tf-btn style-2">
+                                            META QUEST 2
+                                        </a>
+                                        <a href="#" class="tf-btn style-2">
+                                            VR
+                                        </a>
+                                    </div>
+                                </li>
+                                <li>
+                                    <div class="group-btn">
+                                        <a href="#" class="tf-btn style-2">
+                                            GRAPHIC DESIGN
+                                        </a>
+                                        <a href="#" class="tf-btn style-2">
+                                            ADVERTISING
+                                        </a>
+                                    </div>
+                                </li>
+                                <!-- Clone 2 -->
+                                <li>
+                                    <div class="group-btn">
+                                        <a href="#" class="tf-btn style-2">
+                                            UNITY
+                                        </a>
+                                        <a href="#" class="tf-btn style-2">
+                                            C#
+                                        </a>
+                                    </div>
+                                </li>
+                                <li>
+                                    <div class="group-btn">
+                                        <a href="#" class="tf-btn style-2">
+                                            UNREAL ENGINE
+                                        </a>
+                                        <a href="#" class="tf-btn style-2">
+                                            META QUEST 2
+                                        </a>
+                                        <a href="#" class="tf-btn style-2">
+                                            VR
+                                        </a>
+                                    </div>
+                                </li>
+                                <li>
+                                    <div class="group-btn">
+                                        <a href="#" class="tf-btn style-2">
+                                            GRAPHIC DESIGN
+                                        </a>
+                                        <a href="#" class="tf-btn style-2">
+                                            ADVERTISING
+                                        </a>
+                                    </div>
+                                </li>
+                            </ul>
+                        </div>
+                        <div class="col-6 col-md-4">
+                            <div class="group-btn-slider">
+                                <div class="btn-nav-swiper cs-pointer text-caption fw-medium link nav-prev-swiper">
+                                    <i class="icon icon-arrow-long-left"></i>
+                                    PREV
+                                </div>
+                                <div class="btn-nav-swiper cs-pointer text-caption fw-medium link nav-next-swiper">
+                                    NEXT
+                                    <i class="icon icon-arrow-long-right"></i>
+                                </div>
+                            </div>
+                        </div>
+                        <div class="col-6 col-md-4">
+                            <div class="col-right">
+                                <p class="text-display-2 letter-space--3 fw-semibold">
+                                    20<span class="text-primary">26</span>
+                                </p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+        <!-- /Select Work -->
+        <!-- Service -->
+        <section class="section-service-2 overflow-hidden flat-spacing" id="serviceScroll">
+            <div class="bg-image-list">
+                <div class="bg-image">
+                    <img loading="lazy" width="1440" height="938" src="assets/images/section/bg-service-1.jpg" alt="Image">
+                    <div class="img-item">
+                        <img loading="lazy" width="1440" height="938" src="assets/images/item/overlay.png" alt="Image">
+                    </div>
+                </div>
+                <div class="bg-image">
+                    <img loading="lazy" width="1440" height="938" src="assets/images/section/bg-service-2.jpg" alt="Image">
+                    <div class="img-item">
+                        <img loading="lazy" width="1440" height="938" src="assets/images/item/overlay.png" alt="Image">
+                    </div>
+                </div>
+                <div class="bg-image">
+                    <img loading="lazy" width="1440" height="938" src="assets/images/section/bg-service-3.jpg" alt="Image">
+                    <div class="img-item">
+                        <img loading="lazy" width="1440" height="938" src="assets/images/item/overlay.png" alt="Image">
+                    </div>
+                </div>
+            </div>
+
+            <div class="container">
+                <div class="s-header s-header-scroll">
+                    <h2 class="text-display-2 fw-semibold effectFade fadeUp">
+                        Services
+                    </h2>
+                </div>
+            </div>
+            <div class="container">
+                <div class="wrap-control position-relative">
+                    <div class="wg-service-2">
+                        <div class="main-image">
+                            <div class="image">
+                                <img loading="lazy" width="424" height="530" src="assets/images/section/game-development.png" alt="Image">
+                            </div>
+                            <div class="action tf-btn-2 cs-pointer">
+                                <i class="icon icon-arrow-long-right"></i>
+                            </div>
+                        </div>
+                        <div class="center">
+                            <h5 class="title">
+                                Game Development
+                            </h5>
+                            <p class="desc">
+                                I develop gameplay mechanics, levels and environments using Unity and Unreal Engine, with programming in C#, C/C++ and Unreal Blueprints.
+                            </p>
+                            <div class="br-line d-flex"></div>
+                            <ul class="tf-list vertical">
+                                <li class="letter-space--1">
+                                    <span class="text-primary">//</span> Gameplay Mechanics
+                                </li>
+                                <li class="letter-space--1">
+                                    <span class="text-primary">//</span> Level &amp; Environment Design
+                                </li>
+                                <li class="letter-space--1">
+                                    <span class="text-primary">//</span> Unity 2D/3D
+                                </li>
+                                <li class="letter-space--1">
+                                    <span class="text-primary">//</span> C# &amp; C/C++
+                                </li>
+                                <li class="letter-space--1">
+                                    <span class="text-primary">//</span> Game-Design Documentation
+                                </li>
+                            </ul>
+                            <a href="#contactScroll" class="tf-btn">
+                                START A PROJECT
+                            </a>
+                        </div>
+                        <div class="image-simu">
+                        </div>
+                        <div class="image-2">
+                            <img loading="lazy" width="212" height="265" src="assets/images/section/vr-development.png" alt="Image">
+                        </div>
+                    </div>
+                    <div class="wg-service-2">
+                        <div class="main-image">
+                            <div class="image">
+                                <img loading="lazy" width="424" height="530" src="assets/images/section/vr-development.png" alt="Image">
+                            </div>
+                            <div class="action tf-btn-2 cs-pointer">
+                                <i class="icon icon-arrow-long-right"></i>
+                            </div>
+                        </div>
+                        <div class="center">
+                            <h5 class="title">
+                                VR Development
+                            </h5>
+                            <p class="desc">
+                                At Vagabond Studios, I create VR prototypes, interactive mechanics and architectural showcases using Unreal Engine for Meta Quest 2.
+                            </p>
+                            <div class="br-line d-flex"></div>
+                            <ul class="tf-list vertical">
+                                <li class="letter-space--1">
+                                    <span class="text-primary">//</span> VR Prototypes
+                                </li>
+                                <li class="letter-space--1">
+                                    <span class="text-primary">//</span> Interactive Mechanics
+                                </li>
+                                <li class="letter-space--1">
+                                    <span class="text-primary">//</span> Architectural Showcases
+                                </li>
+                                <li class="letter-space--1">
+                                    <span class="text-primary">//</span> Meta Quest 2
+                                </li>
+                                <li class="letter-space--1">
+                                    <span class="text-primary">//</span> Unreal Engine 5
+                                </li>
+                            </ul>
+                            <a href="#contactScroll" class="tf-btn">
+                                START A PROJECT
+                            </a>
+                        </div>
+                        <div class="image-simu">
+                        </div>
+                        <div class="image-2">
+                            <img loading="lazy" width="212" height="265" src="assets/images/section/graphic-design.png" alt="Image">
+                        </div>
+                    </div>
+                    <div class="wg-service-2">
+                        <div class="main-image">
+                            <div class="image">
+                                <img loading="lazy" width="424" height="530" src="assets/images/section/graphic-design.png" alt="Image">
+                            </div>
+                            <div class="action tf-btn-2 cs-pointer">
+                                <i class="icon icon-arrow-long-left"></i>
+                            </div>
+                        </div>
+                        <div class="center">
+                            <h5 class="title">
+                                Graphic Design
+                            </h5>
+                            <p class="desc">
+                                I create graphic advertisements and promotional visuals, with experience in advertising campaigns, UI/UX and supporting creative content.
+                            </p>
+                            <div class="br-line d-flex"></div>
+                            <ul class="tf-list vertical">
+                                <li class="letter-space--1">
+                                    <span class="text-primary">//</span> Adobe Photoshop
+                                </li>
+                                <li class="letter-space--1">
+                                    <span class="text-primary">//</span> Canva
+                                </li>
+                                <li class="letter-space--1">
+                                    <span class="text-primary">//</span> Adobe Premiere Pro
+                                </li>
+                                <li class="letter-space--1">
+                                    <span class="text-primary">//</span> Advertising Creatives
+                                </li>
+                                <li class="letter-space--1">
+                                    <span class="text-primary">//</span> UI/UX Design
+                                </li>
+                            </ul>
+                            <a href="#contactScroll" class="tf-btn">
+                                START A PROJECT
+                            </a>
+                        </div>
+                        <div class="image-simu">
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+        <!-- /Service -->
+        <!-- Process -->
+        <section class="section-process flat-spacing">
+            <div class="container">
+                <div class="s-header">
+                    <h2 class="title text-display-2 letter-space--3 fw-semibold effectFade fadeUp">
+                        The Process
+                    </h2>
+                </div>
+                <div class="process-list">
+                    <div dir="ltr" class="swiper swiper-process">
+                        <div class="swiper-wrapper">
+                            <!-- item 1 -->
+                            <div class="swiper-slide effectFade fadeUp no-div">
+                                <div class="wg-process">
+                                    <div class="bg-img">
+                                        <img loading="lazy" width="509" height="509" src="assets/images/item/bg-1.jpg" alt="Image">
+                                    </div>
+                                    <div class="content position-relative z-5">
+                                        <div class="img-icon">
+                                            <img loading="lazy" width="120" height="120" src="assets/images/item/process-1.png" alt="Image">
+                                        </div>
+
+                                        <div>
+                                            <h5 class="title letter-space--2">
+                                                <a href="#" class="link">
+                                                    Understand &amp; Plan
+                                                </a>
+                                            </h5>
+                                            <div class="br-line"></div>
+                                            <div class="bot">
+                                                <div class="img-item">
+                                                    <img loading="lazy" width="81" height="68" src="assets/images/item/S1.svg" alt="Image">
+                                                </div>
+                                                <p class="desc text-body-3 letter-space--1 text-white-64">
+                                                    Define the goal, audience and platform. Outline the gameplay, interactions or visual direction before development begins.
+                                                </p>
+                                            </div>
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+                            <!-- item 2 -->
+                            <div class="swiper-slide effectFade fadeUp no-div">
+                                <div class="wg-process">
+                                    <div class="bg-img">
+                                        <img loading="lazy" width="509" height="509" src="assets/images/item/bg-1.jpg" alt="Image">
+                                    </div>
+                                    <div class="content position-relative z-5">
+                                        <div class="img-icon">
+                                            <img loading="lazy" width="120" height="120" src="assets/images/item/process-2.png" alt="Image">
+                                        </div>
+
+                                        <div>
+                                            <h5 class="title letter-space--2">
+                                                <a href="#" class="link">
+                                                    Design &amp; Build
+                                                </a>
+                                            </h5>
+                                            <div class="br-line"></div>
+                                            <div class="bot">
+                                                <div class="img-item">
+                                                    <img loading="lazy" width="99" height="68" src="assets/images/item/S2.svg" alt="Image">
+                                                </div>
+                                                <p class="desc text-body-3 letter-space--1 text-white-64">
+                                                    Develop gameplay and VR interactions in Unity or Unreal Engine, or create visuals and interfaces suited to the brief.
+                                                </p>
+                                            </div>
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+                            <!-- item 3 -->
+                            <div class="swiper-slide effectFade fadeUp no-div">
+                                <div class="wg-process">
+                                    <div class="bg-img">
+                                        <img loading="lazy" width="509" height="509" src="assets/images/item/bg-1.jpg" alt="Image">
+                                    </div>
+                                    <div class="content position-relative z-5">
+                                        <div class="img-icon">
+                                            <img loading="lazy" width="120" height="120" src="assets/images/item/process-3.png" alt="Image">
+                                        </div>
+
+                                        <div>
+                                            <h5 class="title letter-space--2">
+                                                <a href="#" class="link">
+                                                    Test &amp; Refine
+                                                </a>
+                                            </h5>
+                                            <div class="br-line"></div>
+                                            <div class="bot">
+                                                <div class="img-item">
+                                                    <img loading="lazy" width="99" height="68" src="assets/images/item/S3.svg" alt="Image">
+                                                </div>
+                                                <p class="desc text-body-3 letter-space--1 text-white-64">
+                                                    Test functionality, usability and performance. Refine the experience and prepare the final build or design files for delivery.
+                                                </p>
+                                            </div>
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                        <div class="sw-dot-default tf-pag-nav justify-content-center d-xl-none"></div>
+                    </div>
+                </div>
+            </div>
+        </section>
+        <!-- /Process -->
+        <!-- About Me -->
+        <section class="section-about-me flat-spacing" id="aboutScroll">
+            <div class="s-img-bg">
+                <img loading="lazy" width="1440" height="906" src="assets/images/section/bg-about.jpg" alt="Background">
+            </div>
+            <div class="container position-relative z-5">
+                <div class="row">
+                    <div class="col-lg-5">
+                        <div class="col-left mb-lg-0">
+                            <div class="davies-video">
+                                <video class="video" muted="" autoplay="" loop="" playsinline="">
+                                    <source src="assets/images/video/adesh-video.mp4" type="video/mp4">
+                                </video>
+                                <div class="overlay v1"></div>
+                                <div class="overlay mark-1"></div>
+                                <div class="overlay mark-2"></div>
+                            </div>
+                            <div class="signature">
+                                <img loading="lazy" width="111" height="40" src="assets/images/logo/Adesh-Signature.png" alt="Adesh Wadewale signature" style="filter: brightness(0) invert(1);">
+                            </div>
+                            
+                        </div>
+                    </div>
+                    <div class="offset-lg-1 col-lg-6 offset-xl-2 col-xl-5">
+                        <div class="col-right">
+                            <h6 class="mini-title text-caption text-white-64">
+                                ABOUT ME
+                            </h6>
+                            <div class="text-color-change">
+                                <h5 class="desc letter-space--2 fw-normal ">
+                                    I’m a BCA graduate specialising in Game Development, with experience in VR development, IT support, graphic design and advertising. I founded Vagabond Studios and provide IT support across three retail businesses.
+                                </h5>
+                            </div>
+                            <div class="br-line"></div>
+                            <ul class="experience-list overflow-hidden">
+                                <li>Experience &amp; Education</li>
+                                <li class="effectFade fadeRight">
+                                    <p class="exp_name">Founder &amp; VR Developer · Vagabond Studios</p>
+                                    <p class="exp_year">Jan 2024 – Present</p>
+                                </li>
+                                <li class="effectFade fadeRight">
+                                    <p class="exp_name">IT Support &amp; Systems Coordinator · Sushil Group</p>
+                                    <p class="exp_year">Jun 2024 – Present</p>
+                                </li>
+                                <li class="effectFade fadeRight">
+                                    <p class="exp_name">Freelance Graphic Designer · Shruti Infosys</p>
+                                    <p class="exp_year">Jul 2024 – Jul 2025</p>
+                                </li>
+                                <li class="effectFade fadeRight">
+                                    <p class="exp_name">Game Developer &amp; Designer Intern · Nepal ERP Solutions</p>
+                                    <p class="exp_year">Feb – May 2024</p>
+                                </li>
+                                <li class="effectFade fadeRight">
+                                    <p class="exp_name">BCA, Game Development · Seamedu / TMV, Pune · CGPA 8.35</p>
+                                    <p class="exp_year">2021 – May 2024</p>
+                                </li>
+                            </ul>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+        <!-- About Me -->
+        <!-- Brand -->
+        <div class="section-brand flat-spacing">
+            <div class="container">
+                <h6 class="mini-title text-caption text-white-64 text-center">
+                    TOOLS
+                </h6>
+                <div class="brand-list">
+                    <a href="https://www.unrealengine.com/" class="img-brand tool-brand" target="_blank" rel="noopener noreferrer" aria-label="Unreal Engine"><svg class="tool-monochrome" viewBox="0 0 128 128" xmlns="http://www.w3.org/2000/svg" width="48" height="48" aria-hidden="true" focusable="false"><g fill-rule="evenodd"><path d="M100.61 72.875c-1.063 5.121-5.785 18.266-20.852 25.379l-6.05-6.8-10.212 10.261A37.67 37.67 0 0133.7 86.43c1.086.34 2.203.551 3.336.63 1.672.03 3.485-.583 3.485-3.391V55.974a4.57 4.57 0 00-5.735-4.57c-4.726 1.089-8.504 12.882-8.504 12.882a37.509 37.509 0 0112.98-28.738 38.043 38.043 0 0119.148-8.836c-5.16 2.942-8.058 7.739-8.058 11.762 0 6.477 3.898 5.692 5.054 4.739v37.379c.196.468.453.91.762 1.316a5.528 5.528 0 004.516 2.285c3.902 0 8.968-4.457 8.968-4.457V49.478c0-3.078-2.32-6.793-4.644-8.07 0 0 4.3-.762 7.621 1.777a28.338 28.338 0 011.984-2.183c7.747-7.598 15.04-9.762 21.117-10.844 0 0-11.047 8.683-11.047 20.332 0 8.664.223 29.789.223 29.789 4.098 3.957 10.195-1.758 15.703-7.403z"/><path d="M64 2.383C29.973 2.383 2.383 29.973 2.383 64S29.973 125.617 64 125.617 125.617 98.027 125.617 64 98.027 2.383 64 2.383zm0 120.77C31.332 123.153 4.848 96.669 4.848 64 4.852 31.333 31.336 4.849 64.004 4.853c32.668 0 59.148 26.484 59.148 59.152S96.668 123.157 64 123.157z"/></g></svg>
+<span>Unreal Engine</span></a>
+                    <a href="https://unity.com/" class="img-brand tool-brand" target="_blank" rel="noopener noreferrer" aria-label="Unity Engine"><svg class="tool-monochrome" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 128 128" width="48" height="48" aria-hidden="true" focusable="false"><path d="m63.991 128 51.702-29.855-19.817-11.461-20.26 11.704a1.151 1.151 0 0 1-1.125-.009 1.145 1.145 0 0 1-.568-.975V69.608c0-.819.424-1.56 1.133-1.968L99.13 53.737a1.119 1.119 0 0 1 1.124.009c.352.195.572.564.576.966V78.11l19.83 11.454V29.855L63.99 62.566Zm0 0"/><path fill="#4d4d4d" d="m52.397 98.401-20.27-11.718-19.832 11.46L63.991 128V62.566L7.34 29.854V89.56l19.825-11.45V54.714c.009-.401.225-.77.572-.966a1.13 1.13 0 0 1 1.13-.009L52.953 67.64a2.275 2.275 0 0 1 1.133 1.97v27.8a1.156 1.156 0 0 1-.565.98 1.131 1.131 0 0 1-1.124.012"/><path fill="gray" d="M68.959 0v22.9L89.22 34.597c.348.203.555.576.555.984 0 .403-.212.772-.555.975L65.137 50.468a2.302 2.302 0 0 1-2.27 0L38.791 36.556a1.122 1.122 0 0 1-.56-.975 1.127 1.127 0 0 1 .56-.984L59.048 22.9V0L7.339 29.855l56.652 32.711 56.665-32.71Zm0 0"/></svg>
+<span>Unity Engine</span></a>
+                    <a href="https://developers.meta.com/" class="img-brand tool-brand" target="_blank" rel="noopener noreferrer" aria-label="Meta Developer"><svg class="tool-monochrome" role="img" viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg" width="48" height="48" aria-hidden="true" focusable="false"><title>Meta</title><path d="M6.915 4.03c-1.968 0-3.683 1.28-4.871 3.113C.704 9.208 0 11.883 0 14.449c0 .706.07 1.369.21 1.973a6.624 6.624 0 0 0 .265.86 5.297 5.297 0 0 0 .371.761c.696 1.159 1.818 1.927 3.593 1.927 1.497 0 2.633-.671 3.965-2.444.76-1.012 1.144-1.626 2.663-4.32l.756-1.339.186-.325c.061.1.121.196.183.3l2.152 3.595c.724 1.21 1.665 2.556 2.47 3.314 1.046.987 1.992 1.22 3.06 1.22 1.075 0 1.876-.355 2.455-.843a3.743 3.743 0 0 0 .81-.973c.542-.939.861-2.127.861-3.745 0-2.72-.681-5.357-2.084-7.45-1.282-1.912-2.957-2.93-4.716-2.93-1.047 0-2.088.467-3.053 1.308-.652.57-1.257 1.29-1.82 2.05-.69-.875-1.335-1.547-1.958-2.056-1.182-.966-2.315-1.303-3.454-1.303zm10.16 2.053c1.147 0 2.188.758 2.992 1.999 1.132 1.748 1.647 4.195 1.647 6.4 0 1.548-.368 2.9-1.839 2.9-.58 0-1.027-.23-1.664-1.004-.496-.601-1.343-1.878-2.832-4.358l-.617-1.028a44.908 44.908 0 0 0-1.255-1.98c.07-.109.141-.224.211-.327 1.12-1.667 2.118-2.602 3.358-2.602zm-10.201.553c1.265 0 2.058.791 2.675 1.446.307.327.737.871 1.234 1.579l-1.02 1.566c-.757 1.163-1.882 3.017-2.837 4.338-1.191 1.649-1.81 1.817-2.486 1.817-.524 0-1.038-.237-1.383-.794-.263-.426-.464-1.13-.464-2.046 0-2.221.63-4.535 1.66-6.088.454-.687.964-1.226 1.533-1.533a2.264 2.264 0 0 1 1.088-.285z"/></svg><span>Meta Developer</span></a>
+                    <a href="https://www.adobe.com/products/photoshop.html" class="img-brand tool-brand" target="_blank" rel="noopener noreferrer" aria-label="Adobe Photoshop"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 128 128" width="48" height="48" aria-hidden="true" focusable="false"><path fill="#001e36" d="M22.667 1.6h82.666C117.867 1.6 128 11.733 128 24.267v79.466c0 12.534-10.133 22.667-22.667 22.667H22.667C10.133 126.4 0 116.267 0 103.733V24.267C0 11.733 10.133 1.6 22.667 1.6Z"/><path fill="#31a8ff" d="M45.867 33.333c-1.6 0-3.2 0-4.853.054-1.654.053-3.201.053-4.641.107-1.44.053-2.773.053-4.053.106-1.227.053-2.08.053-2.987.053-.373 0-.533.213-.533.587v54.88c0 .48.213.694.64.694h10.347c.373-.054.64-.374.586-.747v-17.12c1.013 0 1.76 0 2.294.053.533.053 1.386.053 2.666.053 4.374 0 8.374-.48 12-1.813 3.467-1.28 6.454-3.52 8.587-6.507 2.133-2.986 3.2-6.773 3.2-11.36 0-2.4-.426-4.693-1.226-6.933A16.98 16.98 0 0 0 64 39.36a19.049 19.049 0 0 0-7.147-4.374c-2.987-1.12-6.613-1.653-10.986-1.653Zm1.19 10.505c1.9.036 3.75.368 5.476 1.068 1.547.587 2.827 1.654 3.734 3.04a8.779 8.779 0 0 1 1.227 4.748c0 2.346-.534 4.16-1.654 5.493-1.174 1.333-2.667 2.347-4.373 2.827-1.974.64-4.054.959-6.134.959h-2.827c-.64 0-1.332-.053-2.079-.106v-17.92c.373-.054 1.12-.107 2.187-.053 1.013-.054 2.239-.054 3.626-.054.273-.007.546-.008.817-.002zm44.73 2.723c-3.787 0-6.934.586-9.44 1.866-2.293 1.067-4.267 2.773-5.6 4.906-1.173 1.974-1.814 4.16-1.814 6.454a11.447 11.447 0 0 0 1.227 5.44 13.809 13.809 0 0 0 4.054 4.533 32.629 32.629 0 0 0 7.573 3.84c2.613 1.013 4.373 1.813 5.227 2.506.853.694 1.28 1.387 1.28 2.134 0 .96-.587 1.867-1.44 2.24-.96.48-2.4.747-4.427.747-2.133 0-4.267-.267-6.294-.8a22.834 22.834 0 0 1-6.613-2.613c-.16-.107-.32-.16-.48-.053-.16.106-.213.319-.213.479v9.28c-.053.427.213.8.587 1.013a21.49 21.49 0 0 0 5.44 1.707c2.4.48 4.799.693 7.252.693 3.84 0 7.041-.586 9.654-1.706 2.4-.96 4.48-2.613 5.973-4.747a12.41 12.41 0 0 0 2.08-7.093 11.512 11.512 0 0 0-1.226-5.493c-1.014-1.814-2.454-3.307-4.214-4.427a38.625 38.625 0 0 0-8.213-3.894 48.784 48.784 0 0 1-3.787-1.76c-.693-.373-1.333-.853-1.813-1.44-.32-.427-.533-.906-.533-1.386 0-.48.16-1.013.426-1.44.374-.533.96-.907 1.653-1.067 1.014-.266 2.134-.427 3.2-.374 2.027 0 4 .267 5.974.694 1.814.373 3.52.96 5.12 1.814.213.106.48.106.96 0a.656.656 0 0 0 .267-.534v-8.693c0-.214-.054-.427-.107-.64-.107-.213-.32-.427-.533-.48A18.762 18.762 0 0 0 98.4 47.04a45.98 45.98 0 0 0-6.613-.48z"/></svg>
+<span>Adobe Photoshop</span></a>
+                    <a href="https://www.adobe.com/products/premiere.html" class="img-brand tool-brand" target="_blank" rel="noopener noreferrer" aria-label="Adobe Premiere Pro"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 128 128" width="48" height="48" aria-hidden="true" focusable="false"><path fill="#2A0634" d="M0 0h128v128H0z"/><path fill="#E976B9" d="M0 0v128h128V0H0zm123 123H5V5h118v118z"/><path fill="#E976B9" d="M69 47.1c-.1-9.4-7.8-16.9-17.2-16.8H33.3v58.5h9.6V67.5h8.3C61 67.4 69 59.3 69 49.4v-2.3zm-9.6 3c0 5-4.1 9.1-9.1 9.1h-7.4V38.5h7.4c5 0 9.1 4.1 9.1 9.1v2.5zM77.1 88.8V48.9s10.2-5.1 20.2-3.8v8.3s-7 0-10.1 1.3v34.2H77.1z"/></svg><span>Adobe Premiere Pro</span></a>
+                    <a href="https://www.figma.com/" class="img-brand tool-brand" target="_blank" rel="noopener noreferrer" aria-label="Figma"><svg width="48" height="48" aria-hidden="true" focusable="false" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 128 128"><path fill="#0acf83" d="M45.5 129c11.9 0 21.5-9.6 21.5-21.5V86H45.5C33.6 86 24 95.6 24 107.5S33.6 129 45.5 129zm0 0"/><path fill="#a259ff" d="M24 64.5C24 52.6 33.6 43 45.5 43H67v43H45.5C33.6 86 24 76.4 24 64.5zm0 0"/><path fill="#f24e1e" d="M24 21.5C24 9.6 33.6 0 45.5 0H67v43H45.5C33.6 43 24 33.4 24 21.5zm0 0"/><path fill="#ff7262" d="M67 0h21.5C100.4 0 110 9.6 110 21.5S100.4 43 88.5 43H67zm0 0"/><path fill="#1abcfe" d="M110 64.5c0 11.9-9.6 21.5-21.5 21.5S67 76.4 67 64.5 76.6 43 88.5 43 110 52.6 110 64.5zm0 0"/></svg><span>Figma</span></a>
+                    <a href="https://github.com/" class="img-brand tool-brand" target="_blank" rel="noopener noreferrer" aria-label="GitHub"><svg class="tool-monochrome" width="48" height="48" aria-hidden="true" focusable="false" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 128 128"><g fill="#fff"><path fill-rule="evenodd" clip-rule="evenodd" d="M64 5.103c-33.347 0-60.388 27.035-60.388 60.388 0 26.682 17.303 49.317 41.297 57.303 3.017.56 4.125-1.31 4.125-2.905 0-1.44-.056-6.197-.082-11.243-16.8 3.653-20.345-7.125-20.345-7.125-2.747-6.98-6.705-8.836-6.705-8.836-5.48-3.748.413-3.67.413-3.67 6.063.425 9.257 6.223 9.257 6.223 5.386 9.23 14.127 6.562 17.573 5.02.542-3.903 2.107-6.568 3.834-8.076-13.413-1.525-27.514-6.704-27.514-29.843 0-6.593 2.36-11.98 6.223-16.21-.628-1.52-2.695-7.662.584-15.98 0 0 5.07-1.623 16.61 6.19C53.7 35 58.867 34.327 64 34.304c5.13.023 10.3.694 15.127 2.033 11.526-7.813 16.59-6.19 16.59-6.19 3.287 8.317 1.22 14.46.593 15.98 3.872 4.23 6.215 9.617 6.215 16.21 0 23.194-14.127 28.3-27.574 29.796 2.167 1.874 4.097 5.55 4.097 11.183 0 8.08-.07 14.583-.07 16.572 0 1.607 1.088 3.49 4.148 2.897 23.98-7.994 41.263-30.622 41.263-57.294C124.388 32.14 97.35 5.104 64 5.104z"/><path d="M26.484 91.806c-.133.3-.605.39-1.035.185-.44-.196-.685-.605-.543-.906.13-.31.603-.395 1.04-.188.44.197.69.61.537.91zm2.446 2.729c-.287.267-.85.143-1.232-.28-.396-.42-.47-.983-.177-1.254.298-.266.844-.14 1.24.28.394.426.472.984.17 1.255zM31.312 98.012c-.37.258-.976.017-1.35-.52-.37-.538-.37-1.183.01-1.44.373-.258.97-.025 1.35.507.368.545.368 1.19-.01 1.452zm3.261 3.361c-.33.365-1.036.267-1.552-.23-.527-.487-.674-1.18-.343-1.544.336-.366 1.045-.264 1.564.23.527.486.686 1.18.333 1.543zm4.5 1.951c-.147.473-.825.688-1.51.486-.683-.207-1.13-.76-.99-1.238.14-.477.823-.7 1.512-.485.683.206 1.13.756.988 1.237zm4.943.361c.017.498-.563.91-1.28.92-.723.017-1.308-.387-1.315-.877 0-.503.568-.91 1.29-.924.717-.013 1.306.387 1.306.88zm4.598-.782c.086.485-.413.984-1.126 1.117-.7.13-1.35-.172-1.44-.653-.086-.498.422-.997 1.122-1.126.714-.123 1.354.17 1.444.663zm0 0"/></g></svg><span>GitHub</span></a>
+                <a href="https://openai.com/codex/" class="img-brand tool-brand" target="_blank" rel="noopener noreferrer" aria-label="Codex"><svg class="tool-monochrome" role="img" viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg" width="48" height="48" aria-hidden="true" focusable="false"><title>OpenAI</title><path d="M22.2819 9.8211a5.9847 5.9847 0 0 0-.5157-4.9108 6.0462 6.0462 0 0 0-6.5098-2.9A6.0651 6.0651 0 0 0 4.9807 4.1818a5.9847 5.9847 0 0 0-3.9977 2.9 6.0462 6.0462 0 0 0 .7427 7.0966 5.98 5.98 0 0 0 .511 4.9107 6.051 6.051 0 0 0 6.5146 2.9001A5.9847 5.9847 0 0 0 13.2599 24a6.0557 6.0557 0 0 0 5.7718-4.2058 5.9894 5.9894 0 0 0 3.9977-2.9001 6.0557 6.0557 0 0 0-.7475-7.0729zm-9.022 12.6081a4.4755 4.4755 0 0 1-2.8764-1.0408l.1419-.0804 4.7783-2.7582a.7948.7948 0 0 0 .3927-.6813v-6.7369l2.02 1.1686a.071.071 0 0 1 .038.052v5.5826a4.504 4.504 0 0 1-4.4945 4.4944zm-9.6607-4.1254a4.4708 4.4708 0 0 1-.5346-3.0137l.142.0852 4.783 2.7582a.7712.7712 0 0 0 .7806 0l5.8428-3.3685v2.3324a.0804.0804 0 0 1-.0332.0615L9.74 19.9502a4.4992 4.4992 0 0 1-6.1408-1.6464zM2.3408 7.8956a4.485 4.485 0 0 1 2.3655-1.9728V11.6a.7664.7664 0 0 0 .3879.6765l5.8144 3.3543-2.0201 1.1685a.0757.0757 0 0 1-.071 0l-4.8303-2.7865A4.504 4.504 0 0 1 2.3408 7.872zm16.5963 3.8558L13.1038 8.364 15.1192 7.2a.0757.0757 0 0 1 .071 0l4.8303 2.7913a4.4944 4.4944 0 0 1-.6765 8.1042v-5.6772a.79.79 0 0 0-.407-.667zm2.0107-3.0231l-.142-.0852-4.7735-2.7818a.7759.7759 0 0 0-.7854 0L9.409 9.2297V6.8974a.0662.0662 0 0 1 .0284-.0615l4.8303-2.7866a4.4992 4.4992 0 0 1 6.6802 4.66zM8.3065 12.863l-2.02-1.1638a.0804.0804 0 0 1-.038-.0567V6.0742a4.4992 4.4992 0 0 1 7.3757-3.4537l-.142.0805L8.704 5.459a.7948.7948 0 0 0-.3927.6813zm1.0976-2.3654l2.602-1.4998 2.6069 1.4998v2.9994l-2.5974 1.4997-2.6067-1.4997Z"/></svg><span>Codex</span></a>
+                    <a href="https://claude.com/product/claude-code" class="img-brand tool-brand" target="_blank" rel="noopener noreferrer" aria-label="Claude Code"><svg class="tool-monochrome" role="img" viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg" width="48" height="48" aria-hidden="true" focusable="false"><title>Claude</title><path d="m4.7144 15.9555 4.7174-2.6471.079-.2307-.079-.1275h-.2307l-.7893-.0486-2.6956-.0729-2.3375-.0971-2.2646-.1214-.5707-.1215-.5343-.7042.0546-.3522.4797-.3218.686.0608 1.5179.1032 2.2767.1578 1.6514.0972 2.4468.255h.3886l.0546-.1579-.1336-.0971-.1032-.0972L6.973 9.8356l-2.55-1.6879-1.3356-.9714-.7225-.4918-.3643-.4614-.1578-1.0078.6557-.7225.8803.0607.2246.0607.8925.686 1.9064 1.4754 2.4893 1.8336.3643.3035.1457-.1032.0182-.0728-.164-.2733-1.3539-2.4467-1.445-2.4893-.6435-1.032-.17-.6194c-.0607-.255-.1032-.4674-.1032-.7285L6.287.1335 6.6997 0l.9957.1336.419.3642.6192 1.4147 1.0018 2.2282 1.5543 3.0296.4553.8985.2429.8318.091.255h.1579v-.1457l.1275-1.706.2368-2.0947.2307-2.6957.0789-.7589.3764-.9107.7468-.4918.5828.2793.4797.686-.0668.4433-.2853 1.8517-.5586 2.9021-.3643 1.9429h.2125l.2429-.2429.9835-1.3053 1.6514-2.0643.7286-.8196.85-.9046.5464-.4311h1.0321l.759 1.1293-.34 1.1657-1.0625 1.3478-.8804 1.1414-1.2628 1.7-.7893 1.36.0729.1093.1882-.0183 2.8535-.607 1.5421-.2794 1.8396-.3157.8318.3886.091.3946-.3278.8075-1.967.4857-2.3072.4614-3.4364.8136-.0425.0304.0486.0607 1.5482.1457.6618.0364h1.621l3.0175.2247.7892.522.4736.6376-.079.4857-1.2142.6193-1.6393-.3886-3.825-.9107-1.3113-.3279h-.1822v.1093l1.0929 1.0686 2.0035 1.8092 2.5075 2.3314.1275.5768-.3218.4554-.34-.0486-2.2039-1.6575-.85-.7468-1.9246-1.621h-.1275v.17l.4432.6496 2.3436 3.5214.1214 1.0807-.17.3521-.6071.2125-.6679-.1214-1.3721-1.9246L14.38 17.959l-1.1414-1.9428-.1397.079-.674 7.2552-.3156.3703-.7286.2793-.6071-.4614-.3218-.7468.3218-1.4753.3886-1.9246.3157-1.53.2853-1.9004.17-.6314-.0121-.0425-.1397.0182-1.4328 1.9672-2.1796 2.9446-1.7243 1.8456-.4128.164-.7164-.3704.0667-.6618.4008-.5889 2.386-3.0357 1.4389-1.882.929-1.0868-.0062-.1579h-.0546l-6.3385 4.1164-1.1293.1457-.4857-.4554.0608-.7467.2307-.2429 1.9064-1.3114Z"/></svg><span>Claude Code</span></a>
+                    <a href="https://tallysolutions.com/" class="img-brand tool-brand" target="_blank" rel="noopener noreferrer" aria-label="Tally"><svg xmlns="http://www.w3.org/2000/svg" width="48" height="48" viewBox="0 0 48 48" aria-hidden="true"><rect x="8" y="3" width="32" height="42" rx="5" fill="none" stroke="#fff" stroke-width="2.5"/><rect x="13" y="9" width="22" height="9" rx="1.5" fill="#0099cc"/><path d="M14 25h3m6 0h3m6 0h3M14 32h3m6 0h3m6 0h3M14 39h3m6 0h3m6 0h3" stroke="#fff" stroke-width="3" stroke-linecap="round"/></svg><span>Tally</span></a>
+                </div>
+            </div>
+        </div>
+        <!-- /Brand -->
+        
+        <!-- Testimonial -->
+        <section class="section-testimonial flat-spacing tf-btn-swiper-main">
+            <div class="indicator-wrap flat-spacing">
+                <div class="container">
+                    <div class="row">
+                        <div class="col-md-6">
+                            <div class="wg-indicator mb-md-0">
+                                <p class="indicate-title text-body-1">
+                                    <span class="text-primary">//</span> Years of Experience
+                                </p>
+                                <p class="indicate-counter wg-counter text-display-1 fw-medium">
+                                    <span class="odometer" data-number="2">0</span> <span class="text-primary">+</span>
+                                </p>
+                                <p class="indicate-sub">
+                                    Building games, VR and <br>
+                                    IT systems since 2024
+                                </p>
+                            </div>
+                        </div>
+                        <div class="col-md-6">
+                            <div class="wg-indicator mb-0">
+                                <p class="indicate-title text-body-1">
+                                    <span class="text-primary">//</span> Retail Businesses Supported
+                                </p>
+                                <p class="indicate-counter wg-counter text-display-1 fw-medium">
+                                    <span class="odometer" data-number="3">0</span>
+                                </p>
+                                <p class="indicate-sub">
+                                    Networks, backups and billing <br>
+                                    systems across the Sushil Group
+                                </p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            <div class="bg-img-item">
+                <img loading="lazy" width="1440" height="800" src="assets/images/item/grid.png" alt="Image">
+            </div>
+        </section>
+        <!-- /Testimonial -->
+        
+        <!-- Faq -->
+        <section class="section-faq flat-spacing">
+            <div class="container">
+                <div class="s-header d-block">
+                    <h2 class="text-display-2 letter-space--3 text-center effectFade fadeUp">
+                        Frequently <br>
+                        asked questions
+                    </h2>
+                </div>
+                <div class="row">
+                    <div class="col-lg-8 mx-auto">
+                        <div class="accordion-faq_list" id="accordion-faq_list">
+                            <div class="accordion-faq_item" role="presentation">
+                                <div class="accordion-action text-body-1 letter-space--1 fw-medium collapsed" data-bs-target="#faq-1" role="button"
+                                    data-bs-toggle="collapse" aria-controls="faq-1" aria-expanded="true">
+                                    <span class="accordion-order">01</span>
+                                    <p class="accordion-text">How long does a project usually take?</p>
+                                    <div class="ic-wrap d-flex">
+                                        <i class="icon icon-arrow-caret-down fs-10"></i>
+                                    </div>
+                                </div>
+                                <div id="faq-1" class="collapse" data-bs-parent="#accordion-faq_list">
+                                    <p class="accordion-content">
+                                        Most projects are completed within 4–8 weeks, depending on complexity, revisions, and scope. I’ll
+                                        always
+                                        provide a clear timeline before starting.
+                                    </p>
+                                </div>
+                            </div>
+                            <div class="accordion-faq_item" role="presentation">
+                                <div class="accordion-action text-body-1 letter-space--1 fw-medium " data-bs-target="#faq-2" role="button"
+                                    data-bs-toggle="collapse" aria-controls="faq-2" aria-expanded="false">
+                                    <span class="accordion-order">02</span>
+                                    <p class="accordion-text">Do you work with international clients?</p>
+                                    <div class="ic-wrap d-flex">
+                                        <i class="icon icon-arrow-caret-down fs-10"></i>
+                                    </div>
+                                </div>
+                                <div id="faq-2" class="collapse show" data-bs-parent="#accordion-faq_list">
+                                    <p class="accordion-content">
+                                        Yes, I collaborate with clients worldwide using online meetings, project management tools, and shared
+                                        design
+                                        platforms to ensure smooth communication.
+                                    </p>
+                                </div>
+                            </div>
+                            <div class="accordion-faq_item" role="presentation">
+                                <div class="accordion-action text-body-1 letter-space--1 fw-medium collapsed" data-bs-target="#faq-3" role="button"
+                                    data-bs-toggle="collapse" aria-controls="faq-3" aria-expanded="false">
+                                    <span class="accordion-order">03</span>
+                                    <p class="accordion-text">Can you help with both design and development?</p>
+                                    <div class="ic-wrap d-flex">
+                                        <i class="icon icon-arrow-caret-down fs-10"></i>
+                                    </div>
+                                </div>
+                                <div id="faq-3" class="collapse" data-bs-parent="#accordion-faq_list">
+                                    <p class="accordion-content">
+                                        Yes. I design gameplay, levels, UI and visuals, and build them in Unity or Unreal Engine, so I can
+                                        take a project from concept to a working build.
+                                    </p>
+                                </div>
+                            </div>
+                            <div class="accordion-faq_item" role="presentation">
+                                <div class="accordion-action text-body-1 letter-space--1 fw-medium collapsed" data-bs-target="#faq-4" role="button"
+                                    data-bs-toggle="collapse" aria-controls="faq-4" aria-expanded="false">
+                                    <span class="accordion-order">04</span>
+                                    <p class="accordion-text">What’s your payment process?</p>
+                                    <div class="ic-wrap d-flex">
+                                        <i class="icon icon-arrow-caret-down fs-10"></i>
+                                    </div>
+                                </div>
+                                <div id="faq-4" class="collapse" data-bs-parent="#accordion-faq_list">
+                                    <p class="accordion-content">
+                                        I typically require a 50% deposit to begin work, with the remaining balance due upon project
+                                        completion and
+                                        approval.
+                                    </p>
+                                </div>
+                            </div>
+                            <div class="accordion-faq_item" role="presentation">
+                                <div class="accordion-action text-body-1 letter-space--1 fw-medium collapsed" data-bs-target="#faq-5" role="button"
+                                    data-bs-toggle="collapse" aria-controls="faq-5" aria-expanded="false">
+                                    <span class="accordion-order">05</span>
+                                    <p class="accordion-text">Do you provide ongoing support after launch?</p>
+                                    <div class="ic-wrap d-flex">
+                                        <i class="icon icon-arrow-caret-down fs-10"></i>
+                                    </div>
+                                </div>
+                                <div id="faq-5" class="collapse" data-bs-parent="#accordion-faq_list">
+                                    <p class="accordion-content">
+                                        Yes. I offer maintenance, updates, and performance monitoring to keep your game, VR build or design assets
+                                        running
+                                        smoothly long-term.
+                                    </p>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+        <!-- /Faq -->
+        <!-- CTA -->
+        <section class="section-cta flat-spacing" id="contactScroll">
+            <div class="bg-img">
+                <img loading="lazy" width="1440" height="1081" src="assets/images/item/bg-3.png" alt="Image">
+            </div>
+            <div class="s-header d-block">
+                <div class="container">
+                    <div class="row">
+                        <div class="col-2 offset-lg-2 col-lg-2">
+                            <div class="col-left">
+                                <a href="index.html" class="logo-custom">
+                                    <div class="logo-site-sv">
+                                        <svg width="33" height="40" viewBox="0 0 33 40" fill="none" xmlns="http://www.w3.org/2000/svg">
+                                            <path fill-rule="evenodd" d="M12 0H21L33 40H21.6L16.5 25.5L11.4 40H0L12 0ZM15 4.2H18L26.9 35.8H21.6Z" fill="#07C42C" />
+                                        </svg>
+                                    </div>
+                                    <span class="line-vertical left"></span>
+                                    <span class="line-vertical right"></span>
+                                    <span class="line-horizontal top"></span>
+                                    <span class="line-horizontal bottom"></span>
+                                </a>
+                            </div>
+                        </div>
+                        <div class="col-10 col-lg-6">
+                            <h2 class="text-display-2 letter-space--3 text-end effectFade fadeUp">
+                                Let’s start <br>
+                                creating together
+                            </h2>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            <div class="container">
+                <div class="row">
+                    <div class="col-lg-8 mx-auto">
+                        <form class="form-cta">
+                            <div class="form-content">
+                                <div class="tf-grid-layout sm-col-2">
+                                    <fieldset class="tf-field">
+                                        <input class="tf-input" type="text" placeholder required>
+                                        <label class="tf-lable">Name <span class="text-primary">*</span></label>
+                                    </fieldset>
+                                    <fieldset class="tf-field">
+                                        <input class="tf-input" type="email" placeholder required>
+                                        <label class="tf-lable">Email <span class="text-primary">*</span></label>
+                                    </fieldset>
+                                </div>
+                                <div class="tf-grid-layout sm-col-2">
+                                    <div class="nc-wrap">
+                                        <p class="select-label fs-14 text-white-64 d-sm-none">Select an option <span class="text-primary">*</span></p>
+                                        <div class="nice-select">
+                                            <span class="current letter-space--1">You are interested in</span>
+                                            <ul class="list">
+                                                <li class="option disabled">
+                                                    -- Select an option --
+                                                </li>
+                                                <li class="option">
+                                                    Game Development
+                                                </li>
+                                                <li class="option">
+                                                    VR Development
+                                                </li>
+                                                <li class="option">
+                                                    Graphic Design
+                                                </li>
+                                            </ul>
+                                        </div>
+                                    </div>
+                                    <div class="nc-wrap">
+                                        <p class="select-label fs-14 text-white-64 d-sm-none">Select your budget <span class="text-primary">*</span>
+                                        </p>
+                                        <div class="nice-select">
+                                            <span class="current letter-space--1">Budget in INR</span>
+                                            <ul class="list">
+                                                <li class="option disabled">
+                                                    -- Select your budget --
+                                                </li>
+                                                <li class="option">
+                                                    ₹0 – ₹10,000
+                                                </li>
+                                                <li class="option">
+                                                    ₹10,000 – ₹50,000
+                                                </li>
+                                                <li class="option">
+                                                    ₹50,000 – ₹1,00,000
+                                                </li>
+                                            </ul>
+                                        </div>
+                                    </div>
+                                </div>
+                                <fieldset class="tf-field">
+                                    <input class="tf-input" type="text" placeholder required>
+                                    <label class="tf-lable">Project details</label>
+                                </fieldset>
+                            </div>
+                            <div class="form-action">
+                                <button type="submit" class="tf-btn">
+                                    <span class="text-caption">SUBMIT MESSAGE</span>
+                                </button>
+                                <p class="text-body-1">
+                                    say hello - <a href="mailto:adeshhwadewale@gmail.com" class="text-primary">adeshhwadewale@gmail.com</a>
+                                </p>
+                            </div>
+                        </form>
+                    </div>
+                </div>
+            </div>
+        </section>
+        <!-- /CTA -->
+        <!-- Footer -->
+        <footer class="tf-footer">
+            <div class="container">
+                <div class="br-line"></div>
+            </div>
+            <div class="footer-inner">
+                <div class="container">
+                    <div class="row">
+                        <div class="col-md-4">
+                            <p class="title text-has-dot text-caption fw-medium mb-md-0">
+                                <span class="br-dot"></span>
+                                WORKING GLOBALLY
+                            </p>
+                        </div>
+                        <div class="col-6 col-sm-2 col-md-1">
+                            <p class="footer-heading text-caption fw-medium text-white-64">
+                                SITEMAP
+                            </p>
+                        </div>
+                        <div class="col-6 col-sm-4 col-md-3">
+                            <ul class="footer-menu-list mb-sm-0">
+                                <li><a href="#aboutScroll" class="link letter-space--2 h5">About</a></li>
+                                <li><a href="#workScroll" class="link letter-space--2 h5">Works</a></li>
+                                <li><a href="#serviceScroll" class="link letter-space--2 h5">Services</a></li>
+                                <li><a href="#contactScroll" class="link letter-space--2 h5">Contact</a></li>
+                            </ul>
+                        </div>
+                        <div class="col-6 col-sm-2 col-md-1">
+                            <p class="footer-heading text-caption fw-medium text-white-64">
+                                SOCIALS
+                            </p>
+                        </div>
+                        <div class="col-6 col-sm-4 col-md-3">
+                            <ul class="footer-menu-list mb-0">
+                                <li><a href="#" class="link letter-space--2 h5">LinkedIn</a></li>
+                                <li><a href="#" class="link letter-space--2 h5">Instagram</a></li>
+                            </ul>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            <div class="footer-bottom">
+                <div class="container">
+                    <div class="img-agency">
+                        <img class="effectFade fadeZoom" loading="lazy" width="1293" height="269" src="assets/images/logo/adesh-wordmark.png" alt="Adesh">
+                    </div>
+                    <div class="bottom">
+                        <p class="text-nocopy text-caption fw-medium letter-space--1">
+                            © ADESH WADEWALE'S PERSONAL PORTFOLIO
+                        </p>
+                        <a href="#" class="action-go-top tf-link-icon link text-caption fw-medium letter-space--1">
+                            BACK TO TOP
+                            <i class="icon icon-arrow-long-right"></i>
+                        </a>
+                    </div>
+                </div>
+            </div>
+        </footer>
+        <!-- /Footer -->
     </main>
+    <!-- Mobile Menu -->
+    <div class="offcanvas-menu">
+        <div class="offcanvas-content">
+            <div class="container h-100">
+                <div class="offcanvas-content_wrapin">
+                    <div class="canvas_head">
+                        <a href="index.html" class="logo-site">
+                            <i class="icon icon-davies-logo"></i>
+                        </a>
+                        <div class="btn-mobile-menu close-mb-menu text-caption link">
+                            <i class="icon icon-close"></i>
+                            CLOSE
+                        </div>
+                    </div>
+                    <div class="canvas_center">
+                        <ul class="nav-ul-mb">
+                            <li>
+                                <div class="item close-mb-menu">
+                                    <a href="#workScroll" class="mb-menu-link text-display-1">
+                                        <span class="text">Works</span>
+                                        <div class="infiniteSlide_text_main">
+                                            <div class="infiniteSlide infiniteSlide_text" data-clone="5">
+                                                <p class="text-body-2 letter-space--1">
+                                                    <span class="text-primary">//</span> View Works
+                                                </p>
+                                                <p class="text-body-2 letter-space--1">
+                                                    <span class="text-primary">//</span> View Works
+                                                </p>
+                                                <p class="text-body-2 letter-space--1">
+                                                    <span class="text-primary">//</span> View Works
+                                                </p>
+                                            </div>
+                                        </div>
+                                    </a>
+                                </div>
+                            </li>
+                            <li>
+                                <div class="item close-mb-menu">
+                                    <a href="#aboutScroll" class="mb-menu-link text-display-1">
+                                        <span class="text">About</span>
+                                        <div class="infiniteSlide_text_main">
+                                            <div class="infiniteSlide infiniteSlide_text" data-clone="5">
+                                                <p class="text-body-2 letter-space--1">
+                                                    <span class="text-primary">//</span> View About
+                                                </p>
+                                                <p class="text-body-2 letter-space--1">
+                                                    <span class="text-primary">//</span> View About
+                                                </p>
+                                                <p class="text-body-2 letter-space--1">
+                                                    <span class="text-primary">//</span> View About
+                                                </p>
+                                            </div>
+                                        </div>
+                                    </a>
+                                </div>
+                            </li>
+                            <li>
+                                <div class="item close-mb-menu">
+                                    <a href="#serviceScroll" class="mb-menu-link text-display-1">
+                                        <span class="text">Services</span>
+                                        <div class="infiniteSlide_text_main">
+                                            <div class="infiniteSlide infiniteSlide_text" data-clone="5">
+                                                <p class="text-body-2 letter-space--1">
+                                                    <span class="text-primary">//</span> View Services
+                                                </p>
+                                                <p class="text-body-2 letter-space--1">
+                                                    <span class="text-primary">//</span> View Services
+                                                </p>
+                                                <p class="text-body-2 letter-space--1">
+                                                    <span class="text-primary">//</span> View Services
+                                                </p>
+                                            </div>
+                                        </div>
+                                    </a>
+                                </div>
+                            </li>
+                            <li>
+                                <div class="item close-mb-menu">
+                                    <a href="#contactScroll" class="mb-menu-link text-display-1">
+                                        <span class="text">Contact</span>
+                                        <div class="infiniteSlide_text_main">
+                                            <div class="infiniteSlide infiniteSlide_text" data-clone="5">
+                                                <p class="text-body-2 letter-space--1">
+                                                    <span class="text-primary">//</span> View Contact
+                                                </p>
+                                                <p class="text-body-2 letter-space--1">
+                                                    <span class="text-primary">//</span> View Contact
+                                                </p>
+                                                <p class="text-body-2 letter-space--1">
+                                                    <span class="text-primary">//</span> View Contact
+                                                </p>
+                                            </div>
+                                        </div>
+                                    </a>
+                                </div>
+                            </li>
+                        </ul>
+                    </div>
+                    <div class="canvas_foot">
+                        <div class="left">
+                            <a href="mailto:adeshhwadewale@gmail.com" class="link text-caption">EMAIL ADESH</a>
+                            <p class="text-caption">
+                                IST <span class="clock"></span>
+                            </p>
+                        </div>
+                        <div class="right">
+                            <a href="#" class="tf-link-icon text-caption link">
+                                <i class="icon icon-arrow-top-right"></i>
+                                LINKEDIN
+                            </a>
+                            <a href="#" class="tf-link-icon text-caption link">
+                                <i class="icon icon-arrow-top-right"></i>
+                                INSTAGRAM
+                            </a>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+    <!-- /Mobile Menu -->
+    <!-- VR Showcases video popup -->
+    <div class="wv-modal" id="wv-modal" role="dialog" aria-modal="true" aria-labelledby="wv-title" aria-hidden="true">
+        <div class="wv-backdrop"></div>
+        <div class="wv-dialog">
+            <div class="wv-head">
+                <div>
+                    <h3 id="wv-title">VR Showcases</h3>
+                    <p>Unreal Engine · Meta Quest 2 · Vagabond Studios</p>
+                </div>
+                <button type="button" class="wv-close" aria-label="Close videos">&times;</button>
+            </div>
+            <div class="wv-player">
+                <video controls playsinline preload="none"></video>
+            </div>
+            <ul class="wv-list">
+                <li><button type="button" class="wv-item" data-src="assets/images/video/vr/human-anatomy.mp4" data-poster="assets/images/video/vr/human-anatomy-poster.jpg"><img src="assets/images/video/vr/human-anatomy-poster.jpg" alt="" loading="lazy"><span>Human Anatomy<small>VR medical training</small></span></button></li>
+                <li><button type="button" class="wv-item" data-src="assets/images/video/vr/kanpur-nmr.mp4" data-poster="assets/images/video/vr/kanpur-nmr-poster.jpg"><img src="assets/images/video/vr/kanpur-nmr-poster.jpg" alt="" loading="lazy"><span>Kanpur University NMR<small>VR lab walkthrough</small></span></button></li>
+                <li><button type="button" class="wv-item" data-src="assets/images/video/vr/iim-shillong-kalam.mp4" data-poster="assets/images/video/vr/iim-shillong-kalam-poster.jpg"><img src="assets/images/video/vr/iim-shillong-kalam-poster.jpg" alt="" loading="lazy"><span>IIM Shillong: Dr. Kalam's Last Speech<small>VR architectural showcase</small></span></button></li>
+            </ul>
+        </div>
+    </div>
+    <!-- /VR Showcases video popup -->
+    <!-- Ad Campaigns graphics gallery -->
+    <div class="wv-modal wg-modal" id="wg-modal" role="dialog" aria-modal="true" aria-labelledby="wg-title" aria-hidden="true">
+        <div class="wv-backdrop"></div>
+        <div class="wv-dialog">
+            <div class="wv-head">
+                <div>
+                    <h3 id="wg-title">Ad Campaigns</h3>
+                    <p>Graphics for Shruti Infosys, Birgunj · Photoshop · Canva</p>
+                </div>
+                <button type="button" class="wv-close" aria-label="Close gallery">&times;</button>
+            </div>
+            <div class="wg-stage">
+                <img src="" alt="">
+                <button type="button" class="wg-nav wg-prev" aria-label="Previous graphic">&#8249;</button>
+                <button type="button" class="wg-nav wg-next" aria-label="Next graphic">&#8250;</button>
+                <span class="wg-count"></span>
+            </div>
+            <ul class="wv-list">
+                <li><button type="button" class="wv-item" data-src="assets/images/graphics/hp-aio.jpg" data-alt="HP AIO DD2003L: product ad for Shruti Infosys"><img src="assets/images/graphics/hp-aio-thumb.jpg" alt="" loading="lazy"><span>HP AIO DD2003L<small>Product ad</small></span></button></li>
+                <li><button type="button" class="wv-item" data-src="assets/images/graphics/asus-vivobook.jpg" data-alt="ASUS Vivobook 14: product ad for Shruti Infosys"><img src="assets/images/graphics/asus-vivobook-thumb.jpg" alt="" loading="lazy"><span>ASUS Vivobook 14<small>Product ad</small></span></button></li>
+                <li><button type="button" class="wv-item" data-src="assets/images/graphics/diwali.jpg" data-alt="Happy Diwali: festival greeting for Shruti Infosys"><img src="assets/images/graphics/diwali-thumb.jpg" alt="" loading="lazy"><span>Happy Diwali<small>Festival greeting</small></span></button></li>
+                <li><button type="button" class="wv-item" data-src="assets/images/graphics/fulpati.jpg" data-alt="Fulpati greeting: festival greeting for Shruti Infosys"><img src="assets/images/graphics/fulpati-thumb.jpg" alt="" loading="lazy"><span>Fulpati greeting<small>Festival greeting</small></span></button></li>
+            </ul>
+        </div>
+    </div>
+    <!-- /Ad Campaigns graphics gallery -->
+    <!-- Graffiti Glide video popup -->
+    <div class="wv-modal single-video" id="gg-modal" role="dialog" aria-modal="true" aria-labelledby="gg-title" aria-hidden="true">
+        <div class="wv-backdrop"></div>
+        <div class="wv-dialog single">
+            <div class="wv-head">
+                <div>
+                    <h3 id="gg-title">Graffiti Glide</h3>
+                    <p>2D endless runner · Unity · C# · Final-year project</p>
+                </div>
+                <button type="button" class="wv-close" aria-label="Close video">&times;</button>
+            </div>
+            <div class="wv-player">
+                <video controls playsinline preload="none" poster="assets/images/video/graffiti-glide-poster.jpg" data-src="assets/images/video/graffiti-glide.mp4"></video>
+            </div>
+        </div>
+    </div>
+    <!-- /Graffiti Glide video popup -->
+    <!-- Javascript -->
+    <script src="assets/js/jquery.min.js"></script>
 
+    <script src="assets/js/bootstrap.min.js"></script>
 
-    <script src="assets/js/jquery.js"></script>
-    <script src="assets/js/bootstrap.bundle.min.js"></script>
-    <script src="assets/js/owl.carousel.js"></script>
+    <script src="assets/js/jquery.nice-select.min.js"></script>
+    <script src="assets/js/swiper-bundle.min.js"></script>
+    <script src="assets/js/slick.min.js"></script>
+    <script src="assets/js/odometer.min.js"></script>
+    <script src="assets/js/carousel.js"></script>
+    <script src="assets/js/infinityslide.js"></script>
+    <script src="assets/js/ScrollSmooth.js"></script>
     <script src="assets/js/gsap.min.js"></script>
+    <script src="assets/js/SplitText.min.js"></script>
     <script src="assets/js/ScrollTrigger.min.js"></script>
     <script src="assets/js/ScrollToPlugin.min.js"></script>
-    <script src="assets/js/lightbox.min.js"></script>
+    <script src="assets/js/gsapAnimation.js"></script>
 
     <script src="assets/js/main.js"></script>
-    <script src="assets/js/ajax-form.js"></script>
-    <script src="assets/js/color.js"></script>
-
+    <script src="assets/js/work-videos.js"></script>
 </body>
-
-
-<video class="body-overlay" muted autoplay loop>
-    <source src="assets/images/video5.mp4" type="video/mp4">
-</video>
 
 </html>

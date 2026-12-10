@@ -1,273 +1,240 @@
+/**
+ * Go Top
+ * Infinite Slide
+ * Update Clock
+ * Cursor Trail
+ * Counter
+ * Scroll Link
+ * Setting Color
+ * Open Menu
+ * Click Active
+ */
 
-$(function(){
+(function ($) {
+    "use strict";
 
-    $(window).on('load', function () {
-        $('.page-loader').delay('500').fadeOut(1000);
-    });
+    /* Go Top
+    -------------------------------------------------------------------------*/
+    var goTop = function () {
+        var $goTop = $("#goTop");
+        var $borderProgress = $(".border-progress");
+        var $footer = $(".tf-footer");
 
-    $(document).ready(function() {
+        $(window).on("scroll", function () {
+            var scrollTop = $(window).scrollTop();
+            var docHeight = $(document).height() - $(window).height();
+            var scrollPercent = (scrollTop / docHeight) * 100;
+            var progressAngle = (scrollPercent / 100) * 360;
 
-        $(document).on('click', '.icon-menu', function() {
-            $('.responsive-sidebar-menu').addClass('active');
-        });
-        $(document).on('click', '.responsive-sidebar-menu .overlay', function() {
-            $('.responsive-sidebar-menu').removeClass('active');
-        });
+            $borderProgress.css("--progress-angle", progressAngle + "deg");
 
-        $(document).on('click', '.menu li .scroll-to', function() {
-            $('.responsive-sidebar-menu').removeClass('active');
-        })
+            var windowBottom = scrollTop + $(window).height();
+            var hasFooter = $footer.length > 0;
+            var footerOffset = hasFooter ? $footer.offset().top : Infinity;
 
-
-        $(document).on('click', ".color-boxed a", function() {
-            $(".color-boxed a").removeClass("clr-active");
-            $(this).addClass("clr-active");
-        });
-        
-        $(document).on('click', ".global-color .setting-toggle", function() {
-            $(".global-color").addClass("active");
-        });
-
-        $(document).on('click', ".global-color .inner .overlay, .global-color .inner .global-color-option .close-settings", function() {
-            $(".global-color").removeClass("active");
-        });
-
-    });
-
-    $(window).scroll(function() {
-            
-        var windscroll = $(window).scrollTop();
-        if (windscroll >= 0) {
-            $('.page-section').each(function(i) {
-                if ($(this).position().top <= windscroll - -1) {
-                    $('.scroll-nav .scroll-to.active').removeClass('active');
-                    $('.scroll-nav .scroll-to').eq(i).addClass('active');
-                    $('.scroll-nav-responsive a.active').removeClass('active');
-                    $('.scroll-nav-responsive a').eq(i).addClass('active');
-                }
-            });
-
-        } else {
-
-            $('.scroll-nav .scroll-to.active').removeClass('active');
-            $('.scroll-nav .scroll-to:first').addClass('active');
-            $('.scroll-nav-responsive a.active').removeClass('active');
-            $('.scroll-nav-responsive a:first').addClass('active');
-        }
-
-        if (windscroll >= 0) {
-            $('.scroll-to-page').each(function(i) {
-
-                var wscrolldecress = windscroll + 1;
-                // console.log(wscrolldecress);
-                if ($(this).position().top <= wscrolldecress - 0) {
-                    $('.scroll-nav .scroll-to.active').removeClass('active');
-                    $('.scroll-nav .scroll-to').eq(i).addClass('active');
-                    $('.scroll-nav-responsive a.active').removeClass('active');
-                    $('.scroll-nav-responsive a').eq(i).addClass('active');
-                }
-            });
-
-        } else {
-            $('.scroll-nav .scroll-to.active').removeClass('active');
-            $('.scroll-nav .scroll-to:first').addClass('active');
-            $('.scroll-nav-responsive a.active').removeClass('active');
-            $('.scroll-nav-responsive a:first').addClass('active');
-        }
-
-    }).scroll();
-
-
-
-
-
-
-
-    if ($('.testimonial-slider').length) {
-        var testimonial = $('.testimonial-slider').owlCarousel({
-            items: 1,
-            margin: 30,
-            stagePadding: 0,
-            smartSpeed: 450,
-            autoHeight: true,
-            loop: false,
-            nav: false,
-            dots: false,
-            onInitialized  : counter, //When the plugin has initialized.
-            onTranslated : counter //When the translation of the stage has finished.
+            if (scrollTop > 100 && windowBottom < footerOffset) {
+                $goTop.addClass("show");
+            } else {
+                $goTop.removeClass("show");
+            }
         });
 
-        $('.testimonial-nav .next').on('click', function() {
-            testimonial.trigger('next.owl.carousel');
-        })
-        $('.testimonial-nav .prev').on('click', function() {
-            testimonial.trigger('prev.owl.carousel', [300]);
-        })
-
-
-        function counter(event) {
-            var element   = event.target;         // DOM element, in this example .owl-carousel
-            var items     = event.item.count;     // Number of items
-            var item      = event.item.index + 1;     // Position of the current item
-        
-        // it loop is true then reset counter from 1
-        if(item > items) {
-                item = item - items
-        }
-        $('#testimonial-slide-count').html("<span class='left'>"+item+"</span> / "+items)
-        }
-    }
-
-    // function remove_is_active() {
-    //     $(".menu .scroll-to").removeClass("active");
-    // }
-
-    // gsap.registerPlugin(ScrollTrigger, ScrollToPlugin);
-
-    // var container = document.querySelector("#smooth-content");
-
-    // var height;
-    // function setHeight() {
-    //     height = container.clientHeight;
-
-
-    //     document.body.style.height = height + "px";
-    // }
-    // ScrollTrigger.addEventListener("refreshInit", setHeight);
-
-    // gsap.to(container, {
-    //     y: () => -(height - document.documentElement.clientHeight),
-    //     ease: "none",
-    //     scrollTrigger: {
-    //         trigger: container,
-    //         start: "top top",
-    //         end: "bottom bottom",
-    //         scrub: 1,
-    //         invalidateOnRefresh: true,
-    //     }
-    // });
-
-    window.addEventListener('scroll', {
-        scroll_animations,
-    });
-
-
-    // Array.prototype.slice.call(document.querySelectorAll(".page-section")).forEach(function (e, t) {
-    //     ScrollTrigger.create({
-    //         trigger: e,
-    //         id: t + 1,
-    //         start: "top center",
-    //         end: function () {
-    //             return "+=".concat(e.clientHeight - 30);
-    //         },
-    //         toggleActions: "play reverse none reverse",
-    //         toggleClass: { targets: e, className: "active" },
-    //         onToggle: function () {
-    //             $(".menu .scroll-to").removeClass("active"), "" != e.id && $('.menu .scroll-to[href*="#' + e.id + '"]').addClass("active");
-    //         },
-    //     });
-    // });
-
-    // document.querySelectorAll('.scroll-to').forEach((e) => {
-    //     const target = e.getAttribute('href');
-    //     const targetEl = document.querySelector(target);
-    //     // const targetRect = targetEl.getBoundingClientRect();
-
-
-    //     var offset = gsap.getProperty("#smooth-content", "y");
-    //     var position = jQuery(target).get(0).getBoundingClientRect().top - offset;
-    
-
-    //     e.addEventListener('click', (e) => {
-    //         e.preventDefault();
-
-    //         gsap.to(window, {
-    //             scrollTo: position,
-    //             ease: "power4",
-    //             duration: 0.1,
-    //             onToggle: function () {
-    //                 console.log('toggle');
-    //                 remove_is_active();
-    //                 if (targetEl.id != "") $('.menu .scroll-to[href*="#' + targetEl.id + '"]').addClass("active");
-    //             },
-    //             onLeaveBack: function () {
-    //                 console.log('leave back');
-    //                 remove_is_active();
-    //                 if (targetEl.id != "") $('.menu .scroll-to[href*="#' + targetEl.id + '"]').addClass("active");
-    //             },
-    //             onLeave: function () {
-    //                 console.log('leave');
-    //                 remove_is_active();
-    //                 if (targetEl.id != "") $('.menu .scroll-to[href*="#' + targetEl.id + '"]').addClass("active");
-    //             },
-    //             overwrite: !0,
-    //         });
-    //     });
-
-        
-    
-    // });
-
-});
-
-
-
-function scroll_animations() {
-    // var allow_on_mobile = !0;
-    // if (typeof config_scroll_animation_on_mobile !== "undefined") allow_on_mobile = config_scroll_animation_on_mobile;
-    // if (allow_on_mobile == !1 && is_mobile_device) return;
-    var defaults = {
-        duration: 1.2,
-        ease: "power4.out",
-        animation: "fade_from_bottom",
-        once: !1,
+        $goTop.on("click", function () {
+            $("html, body").animate({ scrollTop: 0 }, 100);
+        });
     };
-    gsap.utils.toArray(".scroll-animation").forEach(function (box) {
-        var gsap_obj = {};
-        var settings = {
-            // ease: box.dataset.animationEase || defaults.ease,
-            duration: box.dataset.animationDuration || defaults.duration,
-        };
-        var animations = {
-            fade_from_bottom: {
-                y: 180,
-                opacity: 0,
-            },
-            fade_from_top: {
-                y: -180,
-                opacity: 0,
-            },
-            fade_from_left: {
-                x: -180,
-                opacity: 0,
-            },
-            fade_from_right: {
-                x: 180,
-                opacity: 0,
-            },
-            fade_in: {
-                opacity: 0,
-            },
-            rotate_up: {
-                y: 180,
-                rotation: 10,
-                opacity: 0,
-            },
-        };
-        var scroll_trigger = {
-            scrollTrigger: {
-                trigger: box,
-                once: defaults.once,
-                start: "top bottom+=20%",
-                // start: "top bottom+=5%",
-                toggleActions: "play none none reverse",
-                markers: !1,
-            },
-        };
-        jQuery.extend(gsap_obj, settings);
-        jQuery.extend(gsap_obj, animations[box.dataset.animation || defaults.animation]);
-        jQuery.extend(gsap_obj, scroll_trigger);
-        gsap.from(box, gsap_obj);
+    /* Infinite Slide 
+    -------------------------------------------------------------------------*/
+    var infiniteSlide = function () {
+        if ($(".infiniteSlide").length > 0) {
+            $(".infiniteSlide").each(function () {
+                var $this = $(this);
+                var style = $this.data("style") || "left";
+                var clone = $this.data("clone") || 2;
+                var speed = $this.data("speed") || 50;
+                $this.infiniteslide({
+                    speed: speed,
+                    direction: style,
+                    clone: clone,
+                    pauseonhover: false,
+                });
+            });
+        }
+    };
+    /* Update Clock
+    -------------------------------------------------------------------------*/
+    var updateClock = () => {
+        function startClocks(selector = ".clock") {
+            function updateClock() {
+                const now = new Date();
+                const timeString = now.toLocaleTimeString("en-GB", { timeZone: "Asia/Kolkata" });
+                document.querySelectorAll(selector).forEach((el) => {
+                    el.textContent = timeString;
+                });
+            }
+            updateClock();
+            setInterval(updateClock, 1000);
+        }
+
+        startClocks(".clock");
+    };
+    /* Cursor Trail
+    -------------------------------------------------------------------------*/
+    var cursorTrail = () => {
+        const canvas = document.getElementById("trail");
+        const ctx = canvas.getContext("2d");
+        let w = window.innerWidth,
+            h = window.innerHeight;
+        canvas.width = w;
+        canvas.height = h;
+
+        let points = [];
+        let ripples = [];
+
+        window.addEventListener("resize", () => {
+            w = window.innerWidth;
+            h = window.innerHeight;
+            canvas.width = w;
+            canvas.height = h;
+        });
+
+        window.addEventListener("mousemove", (e) => {
+            points.push({ x: e.clientX, y: e.clientY });
+            if (points.length > 10) points.shift();
+        });
+
+        window.addEventListener("click", (e) => {
+            ripples.push({
+                x: e.clientX,
+                y: e.clientY,
+                radius: 0,
+                alpha: 1,
+            });
+        });
+
+        function draw() {
+            ctx.clearRect(0, 0, w, h);
+
+            if (points.length > 1) {
+                ctx.beginPath();
+                ctx.moveTo(points[0].x, points[0].y);
+                for (let i = 1; i < points.length; i++) {
+                    ctx.lineTo(points[i].x, points[i].y);
+                }
+                let last = points[points.length - 1];
+                let grad = ctx.createLinearGradient(points[0].x, points[0].y, last.x, last.y);
+                grad.addColorStop(0, "black");
+                grad.addColorStop(1, "white");
+                ctx.strokeStyle = grad;
+                ctx.lineWidth = 3;
+                ctx.lineCap = "round";
+                ctx.stroke();
+            }
+
+            ripples.forEach((r, i) => {
+                ctx.beginPath();
+                ctx.arc(r.x, r.y, r.radius, 0, Math.PI * 2);
+                ctx.strokeStyle = `rgba(255,255,255,${r.alpha})`;
+                ctx.lineWidth = 2;
+                ctx.stroke();
+                r.radius += 1;
+                r.alpha -= 0.02;
+            });
+            ripples = ripples.filter((r) => r.alpha > 0);
+
+            requestAnimationFrame(draw);
+        }
+        draw();
+    };
+    /* Counter Odo
+    -------------------------------------------------------------------------*/
+    var counterOdo = () => {
+        function isElementInViewport($el) {
+            var top = $el.offset().top;
+            var bottom = top + $el.outerHeight();
+            var viewportTop = $(window).scrollTop();
+            var viewportBottom = viewportTop + $(window).height();
+            return bottom > viewportTop && top < viewportBottom;
+        }
+        if ($(".counter-scroll").length > 0) {
+            $(window).on("scroll", function () {
+                $(".wg-counter").each(function () {
+                    var $counter = $(this);
+                    if (isElementInViewport($counter) && !$counter.hasClass("counted")) {
+                        $counter.addClass("counted");
+                        var targetNumber = $counter.find(".odometer").data("number");
+                        setTimeout(function () {
+                            $counter.find(".odometer").text(targetNumber);
+                        }, 0);
+                    }
+                });
+            });
+        }
+    };
+    /* Setting Color
+    -------------------------------------------------------------------------*/
+    const settingColor = () => {
+        if (!$(".settings-color").length) return;
+
+        const COLOR_KEY = "selectedColorIndex";
+
+        const savedIndex = localStorage.getItem(COLOR_KEY);
+
+        if (savedIndex !== null) {
+            setColor(savedIndex);
+            setActiveItem(savedIndex - 1);
+        }
+
+        $(".choose-item").on("click", function () {
+            const index = $(this).index();
+            setColor(index + 1);
+            setActiveItem(index);
+            localStorage.setItem(COLOR_KEY, index + 1);
+        });
+
+        function setColor(index) {
+            $("body").attr("data-color-primary", "color-primary-" + index);
+        }
+
+        function setActiveItem(index) {
+            $(".choose-item").removeClass("active").eq(index).addClass("active");
+        }
+    };
+    /* Open Menu
+    -------------------------------------------------------------------------*/
+    var openMbMenu = () => {
+        $(".open-mb-menu").on("click", function () {
+            $(".offcanvas-menu").addClass("show");
+            $("body").toggleClass("overflow-hidden");
+        });
+
+        $(".close-mb-menu").on("click", function () {
+            $(".offcanvas-menu").removeClass("show");
+            $("body").toggleClass("overflow-hidden");
+        });
+    };
+    /* Click Active
+    -------------------------------------------------------------------------*/
+    var clickActive = () => {
+        $(".btn-active").on("mouseenter", function () {
+            var $btn = $(this);
+            if ($btn.hasClass("active")) {
+            } else {
+                $(".main-action-active .btn-active").removeClass("active");
+                $btn.addClass("active");
+            }
+        });
+    };
+
+    // Dom Ready
+    $(function () {
+        infiniteSlide();
+        updateClock();
+        cursorTrail();
+        goTop();
+        // settingColor();
+        counterOdo();
+        openMbMenu();
+        clickActive();
     });
-}
-scroll_animations();
+})(jQuery);
